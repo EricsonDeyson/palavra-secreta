@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Palavra Secreta</title>
-<meta name="claude:search" content="Jogo de festa em português, parecido com Senha e Password. Um jogador vê a palavra secreta e dá a dica, o parceiro tenta adivinhar, em rodadas de seis palavras e 90 segundos, com botões de acertar, errar, pular e pedir dica. Tem temas para escolher, nomes dos jogadores, duplas que se revezam e placar individual, em visual laranja com um envelope.">
+<meta name="claude:search" content="Jogo de festa em português, parecido com Senha e Password. Um jogador vê a palavra secreta e dá a dica, o parceiro tenta adivinhar, em rodadas de seis palavras e 90 segundos, com botões de acertar, errar, pular e pedir dica. Tem temas e níveis de dificuldade para escolher, nomes dos jogadores, duplas que se revezam e placar individual, em visual laranja com um envelope.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ff7a1f">
 <meta name="description" content="Jogo de adivinhar: um dá a dica, o outro adivinha a palavra.">
@@ -70,6 +70,7 @@ input::placeholder{color:#8a6a5c}
 .opcoes{display:flex;flex-wrap:wrap;gap:8px}
 .opcoes button{background:var(--areia);min-width:52px}
 .opcoes [aria-pressed=true]{background:var(--vinho);color:#fff}
+.niveis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
 .temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px}
 .temas button{background:var(--papel);min-height:84px;text-align:left;font:400 20px/1.1 "Lilita One","Arial Black",sans-serif;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:14px}
 .temas small{font:600 14px/1.2 Nunito,system-ui,sans-serif}

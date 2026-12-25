@@ -1,411 +1,467 @@
 // Palavras do jogo: sempre UMA palavra, com duas dicas de uma palavra cada.
-// Formato: Palavra:dica1,dica2 separadas por ponto e vírgula.
+// Formato: Palavra:dica1,dica2 separadas por ponto e vírgula, dentro do nível de dificuldade.
 const TEMAS = {
-  biblico: { nome: "Bíblico", lista: `
-    Adão:primeiro,costela;Eva:mulher,fruto;Éden:jardim,paraíso;Serpente:tentação,rasteja;Caim:assassino,irmão;Abel:vítima,irmão;Enoque:arrebatado,andou;Matusalém:velho,longevidade;
-    Noé:barco,animais;Arca:salvação,madeira;Dilúvio:chuva,água;Pomba:ave,paz;Corvo:ave,preto;Babel:torre,confusão;Abraão:pai,fé;Sara:riso,estéril;
-    Isaque:sacrifício,filho;Ismael:deserto,filho;Agar:serva,egípcia;Ló:sobrinho,Sodoma;Sodoma:fogo,destruição;Gomorra:Sodoma,enxofre;Melquisedeque:rei,sacerdote;Rebeca:camelos,gêmeos;
-    Labão:sogro,enganador;Jacó:gêmeo,escada;Esaú:peludo,caçador;Lentilha:guisado,primogenitura;Raquel:amada,pastora;Lia:irmã,trocada;Rúben:primogênito,Jacó;Simeão:tribo,irmão;
-    Levi:sacerdotes,tribo;Judá:tribo,leão;Benjamim:caçula,copo;Efraim:tribo,neto;Manassés:tribo,neto;José:sonhador,túnica;Túnica:roupa,colorida;Potifar:oficial,esposa;
-    Egito:Nilo,escravidão;Faraó:rei,teimoso;Pirâmide:faraó,triângulo;Moisés:cajado,libertador;Joquebede:mãe,cesto;Cesto:bebê,rio;Arão:irmão,sacerdote;Miriã:irmã,tamborim;
-    Zípora:esposa,Midiã;Jetro:sogro,conselho;Sarça:fogo,planta;Cajado:pastor,vara;Praga:castigo,dez;Gafanhoto:inseto,nuvem;Rã:verde,pula;Piolho:cabeça,coceira;
-    Granizo:gelo,chuva;Trevas:escuridão,noite;Primogênito:primeiro,filho;Páscoa:libertação,cordeiro;Cordeiro:ovelha,inocente;Êxodo:saída,livro;Deserto:areia,quarenta;Maná:pão,céu;
-    Codorna:ave,carne;Sinai:monte,lei;Tábua:pedra,lei;Mandamento:lei,dez;Bezerro:ouro,idolatria;Ídolo:estátua,falso;Tabernáculo:tenda,adoração;Tenda:acampamento,lona;
-    Altar:oferta,pedra;Incenso:fumaça,perfume;Candelabro:velas,sete;Véu:templo,rasgou;Sacerdote:templo,Levi;Holocausto:queimado,oferta;Sacrifício:entrega,altar;Dízimo:décimo,oferta;
-    Primícias:primeiros,colheita;Sábado:descanso,sétimo;Jubileu:cinquenta,festa;Circuncisão:oitavo,sinal;Aliança:pacto,anel;Canaã:prometida,terra;Mel:abelha,doce;Balaão:jumenta,profeta;
-    Jumenta:Balaão,montaria;Calebe:espia,corajoso;Josué:sucessor,sol;Jericó:muralha,trombetas;Muralha:cidade,proteção;Trombeta:sopro,anúncio;Raabe:Jericó,cordão;Espião:segredo,disfarce;
-    Débora:juíza,palmeira;Baraque:comandante,Débora;Jael:estaca,martelo;Gideão:trezentos,lã;Lã:ovelha,orvalho;Midianita:inimigo,Gideão;Jefté:voto,filha;Sansão:força,cabelo;
-    Dalila:traidora,tesoura;Filisteu:inimigo,Golias;Rute:moabita,nora;Noemi:sogra,amarga;Boaz:campo,resgatador;Espiga:trigo,milho;Ana:estéril,oração;Eli:sacerdote,velho;
-    Samuel:profeta,chamado;Saul:rei,ciumento;Davi:pastor,harpa;Golias:gigante,filisteu;Gigante:enorme,altura;Funda:pedra,arremesso;Harpa:cordas,anjo;Jônatas:amigo,príncipe;
-    Mical:princesa,Davi;Abigail:sábia,Nabal;Nabal:tolo,rico;Urias:soldado,traído;Betsabá:banho,Salomão;Natã:profeta,repreensão;Absalão:cabelo,rebelde;Salomão:sábio,templo;
-    Sabedoria:conhecimento,dom;Sabá:rainha,visita;Templo:sagrado,construção;Cedro:madeira,Líbano;Roboão:filho,divisão;Jeroboão:reino,divisão;Acabe:rei,vinha;Jezabel:rainha,má;
-    Nabote:vinha,injustiça;Baal:ídolo,falso;Elias:profeta,carruagem;Carmelo:monte,fogo;Redemoinho:vento,giro;Carruagem:cavalos,rodas;Viúva:marido,oferta;Azeite:oliva,óleo;
-    Botija:vaso,azeite;Eliseu:profeta,sucessor;Naamã:leproso,mergulho;Lepra:pele,doença;Geazi:servo,ganância;Ezequias:rei,relógio;Josias:rei,menino;Isaías:profeta,Messias;
-    Jeremias:profeta,choro;Ezequiel:profeta,ossos;Osso:esqueleto,cachorro;Daniel:cova,sonhos;Leão:juba,cova;Cova:buraco,leões;Sadraque:fornalha,Mesaque;Mesaque:fornalha,Sadraque;
-    Abednego:fornalha,amigo;Fornalha:fogo,quente;Nabucodonosor:rei,estátua;Belsazar:banquete,parede;Babilônia:exílio,império;Exílio:longe,cativeiro;Dario:rei,decreto;Pérsia:império,Ester;
-    Oseias:profeta,Gômer;Joel:profeta,gafanhotos;Amós:profeta,boiadeiro;Obadias:profeta,curto;Jonas:peixe,fuga;Baleia:mar,Jonas;Nínive:cidade,arrependimento;Miqueias:profeta,Belém;
-    Naum:profeta,Nínive;Habacuque:profeta,perguntas;Sofonias:profeta,Judá;Ageu:profeta,reconstrução;Zacarias:mudo,sacerdote;Malaquias:último,dízimos;Esdras:escriba,retorno;Neemias:muros,copeiro;
-    Ester:rainha,coragem;Hamã:vilão,forca;Mardoqueu:primo,porteiro;Vasti:rainha,recusa;Assuero:rei,banquete;Forca:corda,pescoço;Jó:sofrimento,feridas;Paciência:espera,calma;
-    Salmo:cântico,Davi;Provérbio:ditado,conselho;Eclesiastes:tempo,Salomão;Vaidade:espelho,orgulho;Cantares:amor,noivos;Lamentações:choro,livro;Gênesis:começo,criação;Levítico:leis,sacerdotes;
-    Números:censo,matemática;Deuteronômio:quinto,repetição;Juízes:líderes,Débora;Crônicas:reis,história;Profeta:mensagem,futuro;Profecia:futuro,anúncio;Anjo:asas,mensageiro;Arcanjo:Miguel,chefe;
-    Querubim:asas,arca;Serafim:asas,Isaías;Gabriel:anjo,anúncio;Miguel:arcanjo,guerreiro;Lúcifer:queda,orgulho;Satanás:inimigo,acusador;Demônio:mal,expulsar;Pecado:erro,desobediência;
-    Maria:mãe,virgem;Isabel:prima,Batista;Belém:nascimento,cidade;Manjedoura:berço,estábulo;Estábulo:animais,nascimento;Estrela:brilho,magos;Mago:presente,oriente;Mirra:presente,amarga;
-    Ouro:metal,presente;Herodes:rei,cruel;Nazaré:cidade,Jesus;Carpinteiro:madeira,José;Jordão:rio,batismo;Batismo:água,mergulho;Galileia:mar,região;Cafarnaum:cidade,Pedro;
-    Betânia:Lázaro,Marta;Betel:pedra,Jacó;Betesda:tanque,cura;Siloé:tanque,cego;Samaria:poço,região;Samaritano:bondoso,estrada;Poço:água,fundo;Jerusalém:santa,templo;
-    Sião:monte,Jerusalém;Judeia:região,deserto;Messias:ungido,esperado;Jesus:salvador,Nazaré;Emanuel:Deus,conosco;Salvador:resgate,Bahia;Apóstolo:doze,enviado;Discípulo:aluno,seguidor;
-    Pedro:pedra,chaves;André:pescador,Pedro;Tiago:apóstolo,irmão;João:amado,Batista;Filipe:apóstolo,etíope;Bartolomeu:apóstolo,Natanael;Tomé:dúvida,dedo;Mateus:impostos,evangelho;
-    Tadeu:apóstolo,doze;Judas:traidor,moedas;Matias:substituto,sorteio;Beijo:lábios,traição;Marcos:evangelho,curto;Lucas:médico,evangelho;Evangelho:notícia,boa;Multiplicação:pães,peixes;
-    Tempestade:mar,vento;Milagre:impossível,cura;Vinho:uva,Caná;Caná:casamento,vinho;Parábola:história,ensino;Semeador:terra,grãos;Semente:planta,terra;Mostarda:amarela,minúscula;
-    Joio:trigo,falso;Trigo:pão,espiga;Ovelha:perdida,lã;Pastor:rebanho,igreja;Pródigo:filho,volta;Porco:lama,rosa;Talento:habilidade,moeda;Figueira:figos,seca;
-    Videira:uvas,ramos;Fariseu:hipócrita,lei;Saduceu:fariseu,templo;Escriba:copista,lei;Publicano:impostos,Mateus;Nicodemos:noite,renascer;Zaqueu:baixinho,árvore;Lázaro:ressuscitou,Betânia;
-    Marta:ocupada,cozinha;Madalena:Maria,sepulcro;Jairo:filha,sinagoga;Bartimeu:cego,capa;Paralítico:maca,telhado;Hosana:ramos,entrada;Getsêmani:jardim,agonia;Oliveira:azeitona,monte;
-    Cálice:taça,vinho;Ceia:jantar,última;Traição:Judas,infidelidade;Galo:canto,madrugada;Espada:lâmina,guerreiro;Malco:orelha,servo;Caifás:sacerdote,julgamento;Pilatos:mãos,governador;
-    Barrabás:solto,ladrão;Chicote:açoite,couro;Espinho:rosa,coroa;Coroa:rei,cabeça;Cruz:madeira,símbolo;Cireneu:ajuda,cruz;Calvário:monte,cruz;Gólgota:caveira,cruz;
-    Centurião:romano,cem;Sepulcro:túmulo,vazio;Ressurreição:vida,domingo;Emaús:caminho,discípulos;Ascensão:subida,nuvem;Pentecostes:línguas,fogo;Estêvão:mártir,pedras;Saulo:perseguidor,Paulo;
-    Paulo:cartas,Tarso;Tarso:Paulo,cidade;Damasco:estrada,luz;Ananias:mentira,Safira;Safira:pedra,Ananias;Barnabé:companheiro,encorajador;Silas:prisão,Paulo;Timóteo:jovem,carta;
-    Tito:Creta,carta;Filemom:carta,Onésimo;Onésimo:escravo,fugitivo;Lídia:púrpura,vendedora;Priscila:Áquila,tendas;Áquila:tendas,marido;Apolo:eloquente,pregador;Dorcas:costureira,viúvas;
-    Cornélio:centurião,gentio;Êutico:janela,sono;Naufrágio:navio,afundar;Malta:ilha,víbora;Roma:império,Itália;Corinto:cidade,carta;Éfeso:Diana,cidade;Filipos:cidade,carcereiro;
-    Tessalônica:cidade,carta;Colossos:cidade,carta;Antioquia:cristãos,cidade;Atenas:Grécia,filósofos;Hebreus:carta,povo;Romanos:império,carta;Gálatas:carta,fruto;Apocalipse:fim,revelação;
-    Patmos:ilha,João;Laodiceia:morna,igreja;Armagedom:batalha,fim;Dragão:fogo,cauda;Besta:marca,Apocalipse;Selo:carta,sete;Alfa:primeiro,letra;Ômega:último,letra;
-    Graça:favor,imerecida;Oração:joelhos,conversa;Jejum:fome,abstinência;Louvor:música,adoração;Testamento:herança,antigo;Versículo:trecho,capítulo;Epístola:carta,Paulo;Pergaminho:couro,antigo;
-    Israel:povo,Jacó;Hebreu:povo,língua;Tribo:doze,índios;Arrependimento:remorso,mudança;Perdão:desculpa,setenta;Salvação:resgate,eterna;Reino:rei,céus` },
-  religiao: { nome: "Religião", lista: `
-    Fé:crença,confiança;Missa:padre,domingo;Culto:pastor,igreja;Igreja:sino,fiéis;Mesquita:islã,minarete;Sinagoga:judeus,templo;Capela:pequena,igreja;Catedral:bispo,enorme;
-    Basílica:Aparecida,igreja;Santuário:romaria,sagrado;Mosteiro:monges,silêncio;Convento:freiras,clausura;Seminário:padres,estudo;Paróquia:comunidade,padre;Diocese:bispo,território;Vaticano:Roma,Papa;
-    Terreiro:candomblé,chão;Padre:batina,missa;Papa:Vaticano,Francisco;Bispo:mitra,xadrez;Arcebispo:superior,diocese;Cardeal:conclave,vermelho;Diácono:auxiliar,igreja;Freira:hábito,convento;
-    Frei:franciscano,irmão;Monge:careca,mosteiro;Abade:mosteiro,chefe;Rabino:judeu,sinagoga;Xeique:árabe,líder;Médium:espíritos,vidente;Missionário:viagem,evangelizar;Evangelista:pregador,Mateus;
-    Presbítero:ancião,igreja;Coroinha:menino,altar;Sacristão:sino,igreja;Catequista:professora,crianças;Devoto:fiel,santo;Peregrino:caminhante,viajante;Romeiro:Aparecida,caminhante;Beato:santo,quase;
-    Santo:auréola,imagem;Mártir:morte,causa;Padroeiro:protetor,cidade;Diabo:chifres,tridente;Cristão:Jesus,seguidor;Católico:papa,missa;Evangélico:culto,crente;Protestante:Lutero,evangélico;
-    Batista:imersão,igreja;Presbiteriano:Calvino,igreja;Metodista:Wesley,igreja;Luterano:alemão,igreja;Adventista:sábado,igreja;Pentecostal:línguas,igreja;Judeu:Torá,Israel;Muçulmano:Alá,Meca;
-    Budista:meditação,monge;Hinduísta:Índia,vaca;Espírita:Kardec,médium;Umbandista:terreiro,branco;Ateu:descrente,Deus;Agnóstico:dúvida,Deus;Pagão:batizado,sem;Herege:fogueira,contrário;
-    Cristianismo:Jesus,religião;Catolicismo:Roma,religião;Protestantismo:Reforma,religião;Judaísmo:Moisés,religião;Islamismo:Maomé,religião;Budismo:Tibete,religião;Hinduísmo:Índia,religião;Espiritismo:Kardec,reencarnação;
-    Umbanda:caboclo,terreiro;Candomblé:orixás,África;Xintoísmo:Japão,religião;Taoismo:China,equilíbrio;Bíblia:livro,sagrada;Alcorão:livro,islã;Torá:livro,judeus;Catecismo:livro,doutrina;
-    Hinário:canções,livro;Sermão:pregação,montanha;Homilia:padre,discurso;Pregação:mensagem,pastor;Púlpito:pregador,microfone;Sacrário:hóstias,dourado;Confessionário:pecados,cabine;Batistério:água,tanque;
-    Cripta:subterrâneo,túmulo;Campanário:sino,torre;Sino:badalo,igreja;Vitral:vidro,colorido;Vela:chama,cera;Turíbulo:incenso,corrente;Hóstia:pão,comunhão;Crucifixo:Jesus,parede;
-    Terço:contas,rezar;Rosário:contas,Maria;Escapulário:pescoço,cordão;Medalha:peito,vencedor;Imagem:estátua,foto;Relíquia:antiga,preciosa;Batina:padre,preta;Estola:padre,faixa;
-    Mitra:bispo,chapéu;Hábito:freira,costume;Turbante:cabeça,pano;Quipá:judeu,chapeuzinho;Burca:mulher,cobertura;Auréola:anjo,luz;Crisma:óleo,confirmação;Eucaristia:hóstia,sacramento;
-    Comunhão:hóstia,primeira;Confissão:pecados,padre;Penitência:castigo,pecado;Matrimônio:casal,sacramento;Casamento:noiva,aliança;Unção:óleo,enfermos;Ordenação:padre,cerimônia;Sacramento:sete,batismo;
-    Oferta:contribuição,promoção;Quermesse:barracas,festa;Procissão:andor,caminhada;Andor:procissão,ombros;Romaria:santuário,viagem;Peregrinação:Santiago,caminhada;Novena:dias,reza;Ladainha:repetição,reza;
-    Vigília:madrugada,acordado;Retiro:isolamento,espiritual;Hino:nacional,canto;Coral:vozes,grupo;Aleluia:alegria,sábado;Amém:final,concordo;Credo:creio,espanto;Bênção:proteção,vó;
-    Promessa:cumprir,santo;Testemunho:relato,tribunal;Conversão:mudança,moeda;Dogma:verdade,indiscutível;Doutrina:ensinamento,regras;Teologia:estudo,Deus;Catequese:crianças,aula;Advento:Natal,espera;
-    Natal:dezembro,presente;Presépio:manjedoura,miniatura;Epifania:magos,revelação;Quaresma:penitência,carnaval;Cinzas:quarta,queimado;Ramos:palmas,domingo;Finados:novembro,cemitério;Ramadã:jejum,islã;
-    Chanucá:luzes,judeus;Culpa:remorso,consciência;Tentação:desejo,resistir;Virtude:qualidade,bondade;Caridade:doação,ajudar;Humildade:simplicidade,modéstia;Misericórdia:compaixão,perdão;Gratidão:obrigado,reconhecimento;
-    Esperança:verde,última;Bondade:gentileza,coração;Compaixão:piedade,próximo;Justiça:balança,tribunal;Gula:comer,exagero;Avareza:dinheiro,mesquinho;Inveja:cobiça,olho;Ira:raiva,fúria;
-    Preguiça:rede,bicho;Luxúria:desejo,pecado;Soberba:arrogância,orgulho;Alma:espírito,gêmea;Espírito:fantasma,santo;Céu:azul,nuvens;Paraíso:perfeito,Éden;Inferno:fogo,quente;
-    Purgatório:espera,almas;Limbo:esquecido,entre;Reencarnação:renascer,vidas;Eternidade:infinito,sempre;Exorcismo:demônio,padre;Conclave:cardeais,eleição;Encíclica:carta,Papa;Canonização:santo,processo;
-    Beatificação:santo,antes;Inquisição:fogueira,tribunal;Cruzada:cavaleiros,Jerusalém;Reforma:Lutero,obra;Lutero:teses,alemão;Calvino:Genebra,reformador;Maomé:profeta,montanha;Buda:barriga,iluminado;
-    Alá:Deus,árabe;Meca:peregrinação,Arábia;Medina:Arábia,cidade;Caaba:cubo,Meca;Fátima:pastorinhos,Portugal;Lourdes:França,gruta;Aparecida:padroeira,rio;Shiva:hindu,destruição;
-    Ganesha:elefante,hindu;Krishna:flauta,azul;Carma:retorno,destino;Nirvana:Kurt,paz;Mantra:repetição,om;Meditação:silêncio,concentração;Ioga:postura,alongamento;Orixá:divindade,africano;
-    Iemanjá:mar,rainha;Oxalá:branco,pai;Oxum:cachoeira,dourado;Ogum:guerreiro,ferro;Xangô:justiça,machado;Iansã:ventos,raios;Oxóssi:caçador,mata;Atabaque:tambor,terreiro;
-    Búzios:conchas,adivinhar;Axé:energia,Bahia;Oferenda:entrega,flores;Kardec:Allan,espiritismo;Seita:fanatismo,líder;Sagrado:santo,divino;Profano:mundano,oposto;Ecumenismo:união,igrejas;
-    Tolerância:respeito,diferenças;Clausura:isolamento,freiras;Celibato:solteiro,padre;Voto:eleição,castidade;Expedito:urgente,santo;Longuinho:pulinhos,achar` },
-  gerais: { nome: "Conhecimentos gerais", lista: `
-    Gravidade:queda,Newton;Átomo:minúsculo,partícula;Molécula:átomos,química;Elétron:negativo,partícula;Próton:positivo,partícula;Nêutron:núcleo,partícula;Energia:força,luz;Eletricidade:choque,tomada;
-    Magnetismo:ímã,atração;Ímã:geladeira,atrai;Velocidade:rapidez,radar;Inércia:parado,física;Atrito:fricção,contato;Pressão:sangue,panela;Temperatura:termômetro,graus;Densidade:massa,volume;
-    Oxigênio:respirar,ar;Hidrogênio:água,bomba;Carbono:grafite,elemento;Nitrogênio:gás,líquido;Hélio:balão,voz;Ozônio:camada,buraco;Mercúrio:termômetro,planeta;Ferro:metal,passar;
-    Cobre:fio,metal;Alumínio:lata,papel;Chumbo:pesado,metal;Prata:segundo,metal;Diamante:joia,duro;Petróleo:preto,combustível;Gasolina:posto,carro;Carvão:churrasco,preto;
-    Ácido:azedo,corrosivo;Ferrugem:oxidação,laranja;Combustão:queima,motor;Fotossíntese:planta,luz;Clorofila:verde,folha;Célula:viva,núcleo;Núcleo:centro,átomo;Gene:herança,hereditário;
-    Cromossomo:genética,célula;Evolução:Darwin,progresso;Bactéria:micróbio,infecção;Vírus:gripe,computador;Fungo:cogumelo,mofo;Vacina:injeção,imunidade;Antibiótico:remédio,infecção;Penicilina:Fleming,remédio;
-    Anestesia:dormir,cirurgia;Epidemia:surto,contágio;Pandemia:máscara,Covid;Dengue:mosquito,febre;Diabetes:açúcar,insulina;Febre:termômetro,quente;Vitamina:fruta,C;Proteína:carne,músculo;
-    Colesterol:gordura,artéria;Coração:bate,amor;Cérebro:pensar,cabeça;Pulmão:respirar,cigarro;Fígado:órgão,álcool;Rim:urina,pedra;Estômago:digestão,barriga;Intestino:grosso,digestão;
-    Pele:órgão,toque;Sangue:vermelho,vampiro;Artéria:sangue,entupida;Veia:sangue,agulha;Músculo:força,academia;Esqueleto:ossos,Halloween;Crânio:cabeça,osso;Fêmur:perna,osso;
-    Neurônio:cérebro,conexão;Hormônio:glândula,adolescência;Planeta:Terra,órbita;Terra:solo,planeta;Marte:vermelho,planeta;Vênus:amor,planeta;Júpiter:gigante,planeta;Saturno:anéis,planeta;
-    Urano:gelado,planeta;Netuno:tridente,planeta;Plutão:anão,cachorro;Lua:noite,cheia;Sol:calor,amarelo;Galáxia:estrelas,Andrômeda;Universo:infinito,tudo;Cometa:cauda,Halley;
-    Meteoro:cadente,queda;Asteroide:pedra,espaço;Satélite:órbita,antena;Eclipse:sombra,Lua;Órbita:volta,espaço;Foguete:lançamento,espaço;Telescópio:estrelas,lente;Microscópio:laboratório,lente;
-    Astronomia:estrelas,ciência;Astrologia:signos,mapa;Horóscopo:signo,previsão;Zodíaco:doze,signos;Vulcão:erupção,lava;Lava:quente,vulcão;Terremoto:tremor,Richter;Tsunami:onda,Japão;
-    Furacão:vento,Katrina;Tornado:vento,funil;Raio:tempestade,choque;Trovão:barulho,Thor;Relâmpago:clarão,McQueen;Neve:branca,boneco;Geada:frio,plantação;Neblina:névoa,visibilidade;
-    Orvalho:manhã,gotas;Maré:lua,mar;Geleira:gelo,polo;Iceberg:Titanic,gelo;Seca:estiagem,sertão;Enchente:chuva,alagamento;Clima:tempo,tropical;Primavera:flores,estação;
-    Verão:praia,calor;Outono:folhas,estação;Inverno:frio,casaco;Reciclagem:lixo,reaproveitar;Poluição:fumaça,sujeira;Desmatamento:motosserra,floresta;Ecologia:natureza,ambiente;Biodiversidade:espécies,variedade;
-    Extinção:dinossauro,sumiço;Dinossauro:réptil,extinto;Fóssil:osso,antigo;Mamute:peludo,elefante;Continente:África,terra;Oceano:Atlântico,água;Península:Itália,quase;Arquipélago:ilhas,Noronha;
-    Equador:linha,país;Trópico:Capricórnio,linha;Latitude:coordenada,horizontal;Longitude:coordenada,meridiano;Bússola:norte,agulha;Mapa:tesouro,localização;Atlas:mapas,livro;Globo:esfera,emissora;
-    Fronteira:divisa,países;Capital:Brasília,dinheiro;Bandeira:país,mastro;Passaporte:viagem,documento;Embaixada:visto,diplomacia;Democracia:povo,voto;Ditadura:militar,opressão;Monarquia:rei,governo;
-    República:proclamação,governo;Presidente:Brasília,chefe;Governador:estado,político;Prefeito:cidade,político;Deputado:Câmara,político;Senador:Brasília,político;Ministro:governo,Supremo;Constituição:lei,1988;
-    Eleição:urna,candidato;Urna:voto,eletrônica;Imposto:governo,renda;Inflação:preços,aumento;Moeda:troco,metal;Real:dinheiro,verdadeiro;Dólar:americano,dinheiro;Euro:moeda,Alemanha;
-    Banco:dinheiro,praça;Juros:dívida,cartão;Salário:pagamento,mensal;Aposentadoria:idoso,INSS;Censo:IBGE,contagem;Independência:Ipiranga,liberdade;Escravidão:correntes,abolição;Abolição:Isabel,1888;
-    Quilombo:Zumbi,refúgio;Bandeirante:explorador,paulista;Tiradentes:enforcado,dentista;Cabral:descobridor,1500;Colombo:América,navegador;Caravela:navio,português;Colônia:perfume,Portugal;Império:Roma,coroa;
-    Imperador:Pedro,Roma;Princesa:castelo,Isabel;Getúlio:Vargas,presidente;Napoleão:francês,imperador;Cleópatra:Egito,rainha;Gladiador:arena,Coliseu;Múmia:faixas,Egito;Esfinge:enigma,Egito;
-    Castelo:princesa,areia;Cavaleiro:armadura,lança;Armadura:metal,proteção;Samurai:espada,Japão;Viking:capacete,nórdico;Pirata:tesouro,papagaio;Guilhotina:cabeça,França;Revolução:francesa,mudança;
-    Guerra:soldado,conflito;Paz:branca,tranquilidade;Renascimento:arte,Michelangelo;Mitologia:deuses,grega;Zeus:Olimpo,raio;Hércules:força,herói;Medusa:cobras,pedra;Minotauro:touro,labirinto;
-    Labirinto:perdido,saída;Poseidon:mar,tridente;Afrodite:amor,deusa;Cupido:flecha,amor;Sereia:cauda,canto;Unicórnio:chifre,mágico;Saci:cachimbo,perna;Curupira:pés,floresta;
-    Iara:sereia,rio;Boitatá:cobra,fogo;Lobisomem:lua,monstro;Folclore:lendas,agosto;Lenda:história,folclore;Filosofia:pensar,Sócrates;Sócrates:filósofo,Corinthians;Platão:filósofo,caverna;
-    Aristóteles:filósofo,grego;Einstein:língua,relatividade;Newton:maçã,física;Darwin:evolução,macaco;Galileu:telescópio,Terra;Picasso:pintor,cubismo;Shakespeare:Romeu,Hamlet;Camões:Lusíadas,poeta;
-    Literatura:livros,arte;Poesia:rima,versos;Romance:amor,livro;Biografia:vida,livro;Dicionário:significado,Aurélio;Enciclopédia:Barsa,conhecimento;Biblioteca:livros,silêncio;Museu:arte,exposição;
-    Alfabeto:letras,ABC;Vogal:letra,cinco;Consoante:letra,vogal;Verbo:ação,conjugar;Adjetivo:qualidade,gramática;Substantivo:nome,gramática;Vírgula:pausa,pontuação;Acento:agudo,circunflexo;
-    Braille:cego,tato;Libras:sinais,surdo;Matemática:números,cálculo;Geometria:formas,ângulos;Triângulo:três,forma;Quadrado:quatro,lados;Círculo:redondo,forma;Cubo:gelo,dado;
-    Porcentagem:desconto,cem;Fração:pedaço,dividir;Divisão:repartir,conta;Tabuada:multiplicar,decorar;Zero:nada,número;Dúzia:doze,ovos;Século:cem,anos;Década:dez,anos;
-    Milênio:mil,anos;Bissexto:fevereiro,quatro;Calendário:datas,parede;Internet:rede,navegar;Algoritmo:programação,sequência;Robô:máquina,metálico;Senha:segredo,acesso;Avião:voar,aeroporto;
-    Telefone:ligação,alô;Rádio:música,estação;Imprensa:jornal,Gutenberg;Pólvora:explosão,China;Roda:redonda,girar` },
-  futebol: { nome: "Futebol", lista: `
-    Gol:rede,comemoração;Pênalti:marca,cobrança;Impedimento:bandeirinha,linha;Escanteio:canto,bandeira;Lateral:mãos,linha;Goleiro:luvas,defesa;Zagueiro:defensor,área;Atacante:gols,ofensivo;
-    Centroavante:nove,área;Artilheiro:goleador,campeonato;Volante:marcador,carro;Líbero:defesa,sobra;Ala:lado,corredor;Ponta:velocidade,extremo;Meia:criação,pé;Capitão:braçadeira,líder;
-    Reserva:banco,suplente;Titular:onze,começa;Técnico:treinador,prancheta;Auxiliar:ajudante,assistente;Massagista:músculos,maca;Preparador:físico,treino;Olheiro:talentos,observador;Empresário:contrato,negócios;
-    Presidente:clube,cartola;Cartola:dirigente,chapéu;Juiz:apito,cartão;Árbitro:apito,regras;Bandeirinha:impedimento,auxiliar;Gandula:bola,beirada;Craque:talento,bola;Perneta:ruim,desajeitado;
-    Veterano:experiente,idade;Revelação:jovem,promessa;Falta:infração,apito;Barreira:falta,muro;Cartão:amarelo,vermelho;Expulsão:vermelho,chuveiro;Advertência:amarelo,aviso;Simulação:fingir,queda;
-    Trave:poste,madeira;Travessão:horizontal,gol;Rede:gol,pesca;Gramado:verde,campo;Campo:grama,retangular;Estádio:arena,torcida;Arena:estádio,moderna;Arquibancada:degraus,torcida;
-    Camarote:VIP,estádio;Vestiário:trocar,intervalo;Túnel:entrada,jogadores;Alambrado:cerca,torcida;Placar:resultado,números;Refletor:luz,noite;Catraca:entrada,girar;Ingresso:bilhete,entrada;
-    Cambista:ingresso,ilegal;Bilheteria:ingressos,guichê;Torcida:gritos,arquibancada;Torcedor:fanático,time;Bandeirão:torcida,pano;Vaia:desaprovação,torcida;Hino:clube,cantar;Mascote:bicho,símbolo;
-    Escudo:clube,peito;Uniforme:camisa,time;Camisa:número,vestir;Calção:curto,roupa;Meião:canela,comprido;Chuteira:travas,calçado;Caneleira:proteção,perna;Luva:goleiro,mão;
-    Braçadeira:capitão,braço;Colete:treino,reservas;Apito:juiz,sopro;Bola:redonda,chute;Drible:finta,passar;Finta:drible,enganar;Caneta:pernas,escrever;Chapéu:cobrir,cabeça;
-    Lençol:chapéu,cama;Bicicleta:Leônidas,pedal;Voleio:ar,chute;Carrinho:deslizar,desarme;Cabeceio:testa,aéreo;Pedalada:Robinho,drible;Elástico:Rivellino,drible;Embaixadinha:equilibrar,pés;
-    Cavadinha:pênalti,sutil;Paradinha:pênalti,Pelé;Trivela:efeito,chute;Chute:pé,força;Bicuda:bico,chute;Peixinho:mergulho,cabeça;Passe:companheiro,toque;Assistência:passe,gol;
-    Cruzamento:área,rua;Lançamento:longo,foguete;Tabela:parceria,classificação;Toque:leve,passe;Domínio:controle,bola;Matada:peito,controle;Desarme:roubar,bola;Marcação:adversário,individual;
-    Contragolpe:rápido,resposta;Retranca:defensiva,fechada;Defesa:zaga,goleiro;Ataque:frente,ofensiva;Rebote:sobra,volta;Frango:goleiro,falha;Goleada:muitos,placar;Empate:igual,placar;
-    Virada:reação,resultado;Vitória:ganhar,três;Derrota:perder,tristeza;Prorrogação:extra,trinta;Acréscimos:minutos,final;Intervalo:quinze,pausa;Escalação:onze,lista;Substituição:troca,placa;
-    Esquema:tático,formação;Tática:estratégia,prancheta;Treino:preparação,coletivo;Coletivo:treino,ônibus;Aquecimento:antes,corrida;Concentração:hotel,foco;Contusão:lesão,machucado;Lesão:joelho,machucado;
-    Câimbra:perna,dor;Peneira:teste,garotos;Base:juniores,formação;Contratação:reforço,assinatura;Transferência:venda,clube;Empréstimo:temporário,banco;Rescisão:contrato,fim;Reforço:contratação,novo;
-    Campeonato:torneio,pontos;Torneio:competição,mata;Copa:mundo,quatro;Eliminatórias:vaga,Copa;Amistoso:treino,seleção;Clássico:rival,jogo;Decisão:final,título;Final:taça,último;
-    Semifinal:quatro,antes;Oitavas:dezesseis,fase;Quartas:oito,fase;Rebaixamento:segundona,queda;Acesso:subir,divisão;Lanterna:último,luz;Líder:primeiro,tabela;Vice:segundo,quase;
-    Campeão:taça,primeiro;Pentacampeão:cinco,Brasil;Taça:levantar,troféu;Troféu:prêmio,estante;Título:conquista,campeão;Libertadores:América,continental;Brasileirão:nacional,série;Mundial:planeta,clubes;
-    Champions:Europa,liga;Eurocopa:Europa,seleções;Recopa:campeões,duelo;Estadual:Carioca,regional;Seleção:amarelinha,Brasil;Amarelinha:Brasil,calçada;Canarinho:seleção,amarelo;Hexa:seis,sonho;
-    FIFA:entidade,videogame;CBF:confederação,Brasil;VAR:vídeo,revisão;Narrador:voz,televisão;Comentarista:opinião,televisão;Repórter:microfone,campo;Bolão:apostas,palpite;Figurinha:álbum,colar;
-    Várzea:amador,bairro;Pelada:amigos,informal;Racha:amigos,pelada;Futsal:quadra,salão;Society:sintético,sete;Totó:mesa,bonecos;Maracanã:Rio,estádio;Mineirão:Belo,estádio;
-    Morumbi:tricolor,estádio;Pacaembu:Paulo,estádio;Wembley:Londres,estádio;Bombonera:Boca,estádio;Pelé:rei,Santos;Garrincha:pernas,Botafogo;Zico:Flamengo,galinho;Romário:baixinho,1994;
-    Ronaldo:fenômeno,2002;Ronaldinho:bruxo,sorriso;Rivaldo:canhoto,2002;Neymar:Santos,cabelo;Kaká:Milan,evangélico;Cafu:capitão,lateral;Bebeto:berço,1994;Taffarel:goleiro,1994;
-    Dida:goleiro,Milan;Marcos:goleiro,Palmeiras;Rogério:goleiro,artilheiro;Dunga:capitão,anão;Tostão:mineiro,1970;Rivellino:bigode,elástico;Jairzinho:furacão,1970;Gérson:canhotinha,1970;
-    Falcão:Roma,futsal;Careca:Napoli,cabelo;Edmundo:animal,Vasco;Adriano:imperador,Flamengo;Robinho:pedaladas,Santos;Zagallo:treze,treinador;Felipão:bigode,treinador;Tite:treinador,gaúcho;
-    Telê:treinador,1982;Marta:rainha,feminino;Cristiane:feminino,atacante;Formiga:feminino,inseto;Endrick:Palmeiras,jovem;Vini:Madrid,dança;Messi:argentino,canhoto;Maradona:argentino,Napoli;
-    Mbappé:francês,veloz;Zidane:careca,francês;Beckham:inglês,falta;Cruyff:holandês,laranja;Platini:francês,dirigente;Beckenbauer:alemão,kaiser;Buffon:goleiro,italiano;Iniesta:espanhol,2010;
-    Modric:croata,Madrid;Haaland:norueguês,artilheiro;Lewandowski:polonês,atacante;Suárez:mordida,uruguaio;Flamengo:Gávea,urubu;Fluminense:tricolor,Laranjeiras;Vasco:cruz,português;Botafogo:estrela,alvinegro;
-    Corinthians:timão,Fiel;Palmeiras:verde,porco;Santos:peixe,Pelé;Grêmio:gaúcho,tricolor;Internacional:colorado,gaúcho;Cruzeiro:raposa,mineiro;Atlético:galo,mineiro;Bahia:tricolor,Salvador;
-    Sport:leão,Recife;Náutico:timbu,Recife;Ceará:vozão,alvinegro;Fortaleza:leão,Pici;Coritiba:coxa,Paraná;Goiás:esmeraldino,periquito;Chapecoense:avião,catarinense;Guarani:Campinas,bugre;
-    Portuguesa:lusa,Canindé;Bragantino:touro,interior;Barcelona:catalão,Messi;Milan:italiano,rossonero;Juventus:italiano,zebra;Chelsea:Londres,azul;Arsenal:Londres,canhão;Liverpool:Beatles,vermelho;
-    Bayern:Munique,alemão;Ajax:holandês,Amsterdã;Benfica:Lisboa,águia;Porto:dragão,português` },
-  animais: { nome: "Animais", lista: `
-    Elefante:tromba,enorme;Girafa:pescoço,manchas;Tigre:listras,felino;Leopardo:manchas,felino;Guepardo:veloz,felino;Pantera:negra,felino;Onça:pintada,Pantanal;Jaguatirica:felino,pequeno;
-    Puma:tênis,felino;Lince:felino,visão;Hiena:risada,carniça;Macaco:banana,galho;Gorila:peito,forte;Chimpanzé:inteligente,primata;Orangotango:ruivo,primata;Babuíno:primata,colorido;
-    Bugio:barulho,macaco;Sagui:pequeno,macaco;Lêmure:Madagascar,cauda;Zebra:listras,preto;Rinoceronte:chifre,pesado;Hipopótamo:água,boca;Búfalo:mozarela,chifres;Bisão:peludo,americano;
-    Gnu:migração,savana;Antílope:chifres,veloz;Gazela:ágil,savana;Camelo:corcovas,deserto;Dromedário:corcova,deserto;Lhama:cuspe,Peru;Alpaca:lã,Andes;Alce:galhada,Canadá;
-    Rena:trenó,Noel;Veado:galhada,floresta;Cervo:galhada,Pantanal;Canguru:bolsa,pulo;Coala:eucalipto,Austrália;Vombate:Austrália,toca;Ornitorrinco:bico,ovo;Equidna:espinhos,Austrália;
-    Urso:mel,hibernar;Panda:bambu,China;Lobo:uivo,matilha;Raposa:esperta,ruiva;Coiote:uivo,deserto;Chacal:carniça,canino;Dingo:Austrália,canino;Tamanduá:formigas,língua;
-    Tatu:casco,buraco;Capivara:roedor,rio;Preguiça:lenta,galho;Anta:burra,floresta;Paca:roedor,mata;Cutia:roedor,sementes;Preá:roedor,sertão;Quati:focinho,bando;
-    Guaxinim:máscara,lixo;Gambá:fedor,noturno;Cangambá:fedor,listra;Saruê:gambá,noturno;Esquilo:nozes,cauda;Castor:represa,dentes;Marmota:toca,hibernar;Lontra:rio,brincalhona;
-    Ariranha:rio,Pantanal;Texugo:toca,listras;Furão:comprido,pet;Doninha:comprida,pequena;Mangusto:cobra,caçador;Suricato:vigia,Timão;Ouriço:espinhos,enrola;Toupeira:cega,túnel;
-    Morcego:noite,sangue;Rato:queijo,esgoto;Ratazana:esgoto,enorme;Camundongo:laboratório,pequeno;Hamster:roda,gaiola;Chinchila:macia,roedor;Coelho:Páscoa,cenoura;Lebre:tartaruga,veloz;
-    Cachorro:latido,amigo;Gato:miado,bigode;Cavalo:galope,sela;Égua:potro,fêmea;Potro:filhote,cavalo;Pônei:pequeno,cavalo;Burro:orelhas,teimoso;Mula:teimosa,cruzamento;
-    Jumento:nordeste,carga;Vaca:leite,mugido;Boi:chifre,carne;Touro:tourada,bravo;Bezerro:filhote,mama;Cabra:leite,montanha;Bode:barba,chifre;Cabrito:filhote,pula;
-    Ovelha:lã,rebanho;Carneiro:lã,chifre;Porco:lama,bacon;Leitão:filhote,assado;Javali:selvagem,presas;Galinha:ovo,granja;Galo:crista,madrugada;Pinto:amarelo,filhote;
-    Peru:Natal,ceia;Pato:lagoa,quá;Ganso:pescoço,grasna;Cisne:elegante,lago;Marreco:lagoa,pequeno;Codorna:ovinhos,pequena;Pombo:praça,correio;Rolinha:pequena,pomba;
-    Pardal:rua,passarinho;Canário:amarelo,canto;Periquito:verde,gaiola;Calopsita:topete,bochecha;Papagaio:falar,verde;Arara:colorida,azul;Maritaca:barulhenta,verde;Tucano:bico,colorido;
-    Sabiá:palmeiras,canto;Curió:canto,gaiola;Pintassilgo:canto,amarelo;Andorinha:verão,migração;Coruja:noite,sabedoria;Águia:careca,visão;Falcão:veloz,rapina;Gavião:rapina,Corinthians;
-    Condor:Andes,asas;Urubu:carniça,preto;Carcará:sertão,rapina;Corvo:preto,agouro;Gralha:azul,pinhão;Avestruz:cabeça,corre;Ema:pampa,corre;Seriema:cerrado,canto;
-    Pavão:cauda,colorido;Flamingo:rosa,perna;Garça:branca,pescoço;Tuiuiú:Pantanal,ave;Pelicano:bico,papo;Gaivota:praia,ave;Albatroz:asas,oceano;Pinguim:gelo,desajeitado;
-    Jacaré:couro,lagoa;Crocodilo:lágrimas,Nilo;Cobra:veneno,rasteja;Jiboia:aperta,cobra;Sucuri:gigante,rio;Cascavel:chocalho,veneno;Jararaca:veneno,sogra;Naja:capelo,flauta;
-    Píton:enorme,serpente;Víbora:veneno,serpente;Lagarto:réptil,sol;Lagartixa:parede,rabo;Calango:sertão,lagarto;Camaleão:cor,disfarce;Iguana:verde,réptil;Teiú:lagarto,ovos;
-    Tartaruga:casco,lenta;Jabuti:casco,terra;Cágado:casco,água;Sapo:príncipe,brejo;Perereca:gruda,pula;Rã:lagoa,coxa;Girino:filhote,sapo;Salamandra:anfíbio,cauda;
-    Tubarão:dentes,barbatana;Golfinho:Flipper,inteligente;Boto:encantado,Amazônia;Baleia:gigante,esguicho;Orca:assassina,Willy;Foca:bigode,palmas;Morsa:presas,gelo;Polvo:tentáculos,oito;
-    Lula:tentáculos,presidente;Arraia:ferrão,achatada;Enguia:elétrica,comprida;Moreia:toca,mordida;Piranha:dentes,rio;Tilápia:açude,filé;Tambaqui:Amazônia,peixe;Pirarucu:gigante,Amazônia;
-    Dourado:rio,peixe;Traíra:traidora,peixe;Lambari:pequeno,isca;Bagre:bigode,peixe;Salmão:rosa,sushi;Atum:lata,peixe;Sardinha:lata,cardume;Bacalhau:Noruega,Páscoa;
-    Robalo:mar,peixe;Baiacu:incha,veneno;Caranguejo:mangue,lado;Siri:praia,pinça;Lagosta:caro,crustáceo;Camarão:rosa,cabeça;Ostra:pérola,concha;Mexilhão:concha,pedra;
-    Marisco:concha,praia;Caramujo:concha,lento;Caracol:espiral,casa;Lesma:gosma,lenta;Minhoca:terra,isca;Sanguessuga:vampira,chupa;Borboleta:asas,casulo;Mariposa:luz,noite;
-    Lagarta:folha,transformação;Abelha:mel,ferrão;Zangão:colmeia,macho;Vespa:ferroada,moto;Marimbondo:ferroada,caixa;Formiga:açúcar,fila;Saúva:cortadeira,formigueiro;Cupim:madeira,destruidor;
-    Barata:chinelo,nojo;Mosca:sopa,zumbido;Mosquito:picada,dengue;Pernilongo:zumbido,noite;Muriçoca:picada,zumbido;Borrachudo:picada,cachoeira;Joaninha:bolinhas,vermelha;Besouro:casca,inseto;
-    Escaravelho:Egito,besouro;Grilo:canto,noite;Cigarra:canto,verão;Gafanhoto:plantação,pula;Libélula:helicóptero,lagoa;Percevejo:cama,fedor;Pulga:cachorro,salto;Piolho:cabelo,lêndea;
-    Carrapato:gruda,boi;Traça:roupa,buraco;Aranha:teia,oito;Tarântula:peluda,aranha;Escorpião:ferrão,signo;Centopeia:pernas,cem;Lacraia:pernas,peçonhenta;Poodle:cacheado,madame;
-    Buldogue:enrugado,baixinho;Pinscher:nervoso,pequeno;Labrador:dócil,guia;Rottweiler:bravo,guarda;Dálmata:manchas,101;Pitbull:mandíbula,forte;Siamês:gato,olhos;Persa:gato,peludo` },
-  comidas: { nome: "Comidas e bebidas", lista: `
-    Feijoada:porco,sábado;Brigadeiro:festa,granulado;Beijinho:coco,festa;Cajuzinho:amendoim,festa;Coxinha:frango,salgado;Acarajé:dendê,baiana;Abará:folha,baiana;Moqueca:peixe,panela;
-    Tapioca:goma,recheio;Beiju:mandioca,goma;Pamonha:milho,palha;Curau:milho,creme;Canjica:milho,junina;Mungunzá:milho,nordeste;Cuscuz:milho,nordeste;Polenta:fubá,italiana;
-    Angu:fubá,mineiro;Farofa:farinha,churrasco;Farinha:mandioca,pó;Pirão:caldo,peixe;Vatapá:camarão,baiano;Caruru:quiabo,baiano;Bobó:mandioca,camarão;Tacacá:tucupi,Pará;
-    Maniçoba:folha,Pará;Buchada:bode,estômago;Sarapatel:miúdos,sangue;Mocotó:pata,caldo;Rabada:boi,agrião;Dobradinha:bucho,feijão;Barreado:Paraná,carne;Galinhada:arroz,Goiás;
-    Escondidinho:purê,carne;Paçoca:amendoim,junina;Churrasco:brasa,domingo;Picanha:gordura,corte;Maminha:corte,boi;Alcatra:corte,boi;Cupim:boi,corcova;Costela:osso,barbecue;
-    Linguiça:churrasco,toscana;Salsicha:enlatada,lata;Bacon:defumado,porco;Torresmo:porco,crocante;Presunto:fatias,misto;Mortadela:sanduíche,Mercadão;Salame:fatias,embutido;Bife:frigideira,acebolado;
-    Filé:nobre,corte;Almôndega:bolinha,carne;Hambúrguer:pão,carne;Estrogonofe:champignon,creme;Lasanha:camadas,massa;Macarrão:espaguete,molho;Espaguete:fios,massa;Nhoque:batata,29;
-    Ravióli:recheio,massa;Capelete:chapeuzinho,sopa;Pizza:fatia,mussarela;Calzone:fechada,pizza;Esfirra:árabe,aberta;Quibe:árabe,trigo;Pastel:feira,fritura;Empada:palmito,massinha;
-    Empadão:torta,frango;Risole:salgado,frito;Croquete:salgado,carne;Bolinho:frito,chuva;Panqueca:enrolada,massa;Crepe:francês,recheio;Omelete:ovos,frigideira;Ovo:casca,gema;
-    Sushi:japonês,alga;Sashimi:cru,japonês;Temaki:cone,japonês;Yakisoba:chinês,macarrão;Rolinho:primavera,chinês;Paella:Espanha,frutos;Taco:México,apimentado;Burrito:México,enrolado;
-    Guacamole:abacate,México;Risoto:italiano,cremoso;Sopa:colher,quente;Canja:galinha,doente;Caldo:quente,feijão;Salada:alface,dieta;Maionese:batata,ovo;Purê:amassada,batata;
-    Arroz:feijão,branco;Feijão:arroz,caroço;Ervilha:verde,lata;Grão:bico,café;Soja:óleo,vegetariano;Milho:espiga,pipoca;Pipoca:cinema,estoura;Amendoim:casca,bar;
-    Castanha:caju,Natal;Noz:casca,Natal;Avelã:Nutella,castanha;Pistache:verde,castanha;Amêndoa:olhos,castanha;Pão:padaria,francês;Torrada:crocante,manteiga;Bisnaguinha:lanche,macio;
-    Baguete:França,comprido;Croissant:França,folhado;Broa:fubá,pão;Rosca:trançada,doce;Sanduíche:lanche,recheio;Biscoito:polvilho,pacote;Bolacha:recheada,pacote;Bolo:aniversário,vela;
-    Torta:fatia,confeitaria;Panetone:Natal,frutas;Rabanada:Natal,canela;Sonho:padaria,creme;Churros:canela,Espanha;Donut:rosquinha,Homer;Waffle:quadradinhos,mel;Pudim:calda,furinhos;
-    Quindim:amarelo,coco;Mousse:maracujá,aerada;Pavê:camadas,piada;Gelatina:treme,colorida;Sorvete:casquinha,gelado;Picolé:palito,gelado;Sundae:calda,gelado;Chocolate:cacau,Páscoa;
-    Bombom:caixa,recheio;Trufa:chocolate,recheio;Cocada:coco,tabuleiro;Rapadura:cana,dura;Melado:cana,grosso;Suspiro:clara,merengue;Goiabada:Romeu,cascão;Marmelada:doce,trapaça;
-    Geleia:pão,fruta;Pirulito:palito,chupar;Chiclete:mascar,bola;Bala:papel,chupar;Jujuba:açucarada,colorida;Caramelo:açúcar,mastigar;Marshmallow:fogueira,macio;Granola:cereal,saudável;
-    Aveia:mingau,cereal;Mingau:colher,bebê;Leite:vaca,branco;Queijo:minas,rato;Mussarela:pizza,queijo;Parmesão:ralado,queijo;Requeijão:copo,cremoso;Catupiry:pizza,cremoso;
-    Coalho:espeto,praia;Ricota:branca,light;Manteiga:pão,derrete;Margarina:pão,vegetal;Iogurte:pote,morango;Coalhada:azeda,leite;Nata:creme,leite;Chantili:creme,morango;
-    Ketchup:vermelho,batata;Mostarda:amarela,molho;Molho:tomate,macarrão;Vinagre:azedo,salada;Azeite:oliva,salada;Dendê:Bahia,óleo;Óleo:fritar,soja;Sal:mar,tempero;
-    Açúcar:doce,café;Pimenta:arde,vermelha;Canela:perna,pau;Cravo:especiaria,flor;Orégano:pizza,erva;Coentro:polêmico,erva;Salsinha:erva,tempero;Cebolinha:Mônica,verde;
-    Manjericão:pesto,erva;Alecrim:dourado,erva;Louro:folha,papagaio;Colorau:vermelho,pó;Cominho:tempero,feijão;Açafrão:amarelo,Goiás;Gengibre:raiz,quentão;Baunilha:essência,sorvete;
-    Alho:vampiro,dente;Cebola:chorar,camadas;Tomate:vermelho,molho;Alface:folha,salada;Rúcula:amarga,folha;Agrião:folha,xarope;Couve:feijoada,folha;Repolho:roxo,cabeça;
-    Espinafre:Popeye,folha;Brócolis:arvorezinha,verde;Cenoura:coelho,laranja;Beterraba:roxa,raiz;Rabanete:raiz,vermelho;Nabo:raiz,branco;Batata:frita,purê;Mandioca:raiz,aipim;
-    Inhame:raiz,dengue;Cará:raiz,branco;Abóbora:Halloween,laranja;Abobrinha:verde,bobagem;Chuchu:insosso,verde;Maxixe:nordeste,dança;Quiabo:baba,verde;Jiló:amargo,verde;
-    Berinjela:roxa,legume;Pepino:picles,verde;Pimentão:recheado,colorido;Palmito:palmeira,empada;Azeitona:caroço,pizza;Cogumelo:Mário,champignon;Banana:macaco,amarela;Maçã:Eva,vermelha;
-    Pera:fruta,verde;Uva:cacho,vinho;Morango:vermelho,sementinhas;Laranja:suco,cor;Tangerina:gomos,casca;Mexerica:cheiro,gomos;Limão:azedo,caipirinha;Abacaxi:coroa,problema;
-    Manga:camisa,fiapo;Mamão:papaia,sementes;Melancia:verde,vermelha;Melão:amarelo,Mossoró;Goiaba:bicho,vermelha;Maracujá:calmante,azedo;Caju:castanha,nordeste;Cajá:amarelo,suco;
-    Umbu:sertão,azedo;Siriguela:nordeste,vermelha;Graviola:branca,espinhos;Pinha:gomos,sementes;Acerola:vitamina,vermelha;Pitanga:gomos,vermelha;Jabuticaba:tronco,preta;Jaca:grudenta,enorme;
-    Jambo:rosa,moreno;Jenipapo:tinta,licor;Carambola:estrela,amarela;Tamarindo:azedo,vagem;Abacate:caroço,verde;Coco:água,praia;Kiwi:peludo,verde;Pêssego:aveludado,calda;
-    Ameixa:seca,intestino;Cereja:bolo,vermelha;Framboesa:vermelha,frutinha;Amora:roxa,silvestre;Figo:Natal,roxo;Caqui:laranja,amarra;Romã:sementes,réveillon;Lichia:casquinha,branca;
-    Açaí:roxo,tigela;Cupuaçu:Amazônia,creme;Guaraná:refrigerante,Amazônia;Cacau:chocolate,Ilhéus;Café:acordar,preto;Cappuccino:espuma,canela;Chá:xícara,camomila;Chimarrão:cuia,gaúcho;
-    Tereré:gelado,Paraguai;Suco:fruta,copo;Limonada:refresco,azeda;Refrigerante:gás,garrafa;Cerveja:gelada,bar;Chope:bar,espuma;Vinho:uva,taça;Champanhe:estourar,réveillon;
-    Cachaça:cana,pinga;Caipirinha:limão,brasileira;Batida:coco,acidente;Quentão:junina,gengibre;Licor:doce,cálice;Uísque:Escócia,gelo;Vodca:Rússia,bebida;Tequila:México,limão;
-    Rum:pirata,Cuba;Água:sede,transparente` },
-  filmes: { nome: "Filmes e TV", lista: `
-    Cinema:pipoca,telona;Novela:capítulo,Globo;Série:temporada,episódio;Filme:cinema,assistir;Desenho:animado,criança;Documentário:real,informativo;Comédia:risada,gênero;Drama:choro,gênero;
-    Terror:medo,gênero;Suspense:tensão,gênero;Aventura:emoção,gênero;Faroeste:cowboy,duelo;Ficção:científica,imaginação;Musical:cantando,Broadway;Curta:pequeno,filme;Ator:papel,atuar;
-    Atriz:papel,Oscar;Diretor:comanda,escola;Produtor:dinheiro,filme;Roteirista:escreve,história;Figurante:fundo,cena;Dublê:perigo,substituto;Protagonista:principal,herói;Coadjuvante:secundário,elenco;
-    Vilão:malvado,novela;Mocinha:novela,boazinha;Galã:bonito,novela;Herói:salvar,capa;Elenco:atores,time;Cena:gravação,crime;Roteiro:texto,viagem;Figurino:roupas,personagem;
-    Maquiagem:rosto,batom;Cenário:fundo,palco;Claquete:ação,gravando;Câmera:filmar,foto;Holofote:luz,palco;Estúdio:gravação,isolado;Trailer:prévia,cinema;Legenda:texto,tradução;
-    Dublagem:voz,tradução;Estreia:primeira,lançamento;Bilheteria:ingresso,sucesso;Ingresso:entrada,bilhete;Poltrona:sentar,cinema;Telão:enorme,projeção;Oscar:estatueta,prêmio;Cannes:festival,França;
-    Fã:ídolo,grito;Paparazzi:fotógrafo,famosos;Autógrafo:assinatura,famoso;Entrevista:perguntas,emprego;Auditório:plateia,programa;Plateia:aplausos,público;Apresentador:microfone,programa;Telejornal:notícias,Bonner;
-    Comercial:propaganda,intervalo;Propaganda:anúncio,venda;Audiência:Ibope,juiz;Antena:sinal,telhado;Canal:televisão,Panamá;Controle:remoto,botões;Streaming:Netflix,assinatura;Netflix:assinatura,maratona;
-    Globo:emissora,planeta;Temporada:série,verão;Episódio:série,parte;Spoiler:estragar,final;Paredão:eliminação,BBB;Reality:câmeras,confinamento;Minissérie:curta,capítulos;Remake:refilmagem,versão;
-    Titanic:navio,iceberg;Avatar:azul,Pandora;Matrix:pílula,Neo;Gladiador:arena,Maximus;Tubarão:mar,suspense;Psicose:chuveiro,Hitchcock;Ghost:fantasma,argila;Rocky:boxe,escadaria;
-    Rambo:faixa,Stallone;Crepúsculo:vampiro,Bella;Drácula:vampiro,capa;Frankenstein:monstro,parafusos;Zumbi:morto,cérebro;Vampiro:sangue,alho;Fantasma:lençol,assombração;Múmia:faixas,Egito;
-    Chucky:boneco,assassino;Annabelle:boneca,terror;Godzilla:Japão,monstro;Alien:espaço,monstro;Predador:selva,caçador;Robocop:policial,máquina;Terminator:exterminador,robô;Transformers:carros,robôs;
-    Batman:morcego,Gotham;Superman:capa,Krypton;Robin:parceiro,Hood;Coringa:palhaço,Gotham;Pinguim:vilão,Batman;Hulk:verde,raiva;Thor:martelo,trovão;Loki:irmão,trapaça;
-    Thanos:joias,estalo;Wolverine:garras,mutante;Magneto:metal,mutante;Deadpool:mercenário,vermelho;Venom:língua,simbionte;Aquaman:oceano,tridente;Flash:velocidade,raio;Vingadores:heróis,equipe;
-    Groot:árvore,galáxia;Shrek:ogro,pântano;Fiona:princesa,ogra;Burro:falante,Shrek;Frozen:gelo,irmãs;Elsa:gelo,rainha;Olaf:neve,cenoura;Moana:oceano,ilha;
-    Mulan:China,guerreira;Rapunzel:tranças,torre;Cinderela:sapatinho,abóbora;Ariel:sereia,sabão;Aladdin:lâmpada,tapete;Jasmine:princesa,tigre;Gênio:desejos,lâmpada;Simba:leão,rei;
-    Mufasa:leão,pai;Scar:leão,vilão;Timão:suricato,Pumba;Pumba:javali,Timão;Bambi:veadinho,floresta;Dumbo:elefante,orelhas;Pinóquio:mentira,nariz;Nemo:peixe,procurando;
-    Dory:esquecida,azul;Woody:cowboy,brinquedo;Buzz:infinito,astronauta;Ratatouille:rato,cozinheiro;Carros:corrida,McQueen;Encanto:Colômbia,Mirabel;Zootopia:animais,coelha;Madagascar:zoológico,pinguins;
-    Minions:amarelos,banana;Gru:malvado,careca;Mickey:rato,Disney;Minnie:laço,Disney;Pateta:Disney,atrapalhado;Pluto:cachorro,Disney;Donald:pato,Disney;Popeye:espinafre,marinheiro;
-    Garfield:lasanha,laranja;Snoopy:beagle,casinha;Pernalonga:cenoura,velhinho;Patolino:cuspe,preto;Frajola:gato,passarinho;Taz:redemoinho,Tasmânia;Flintstones:pedra,Fred;Jetsons:futuro,família;
-    Smurfs:azuis,cogumelo;Gasparzinho:fantasminha,camarada;Simpsons:amarelos,Homer;Homer:rosquinha,careca;Bart:skate,Simpsons;Pokémon:Pikachu,capturar;Pikachu:amarelo,elétrico;Naruto:ninja,raposa;
-    Goku:Kamehameha,saiyajin;Teletubbies:sol,coloridos;Barney:dinossauro,roxo;Chaves:barril,vila;Chapolin:marreta,vermelho;Quiko:bochechas,marinheiro;Chiquinha:sardas,óculos;Mônica:coelho,dentuça;
-    Cebolinha:planos,fala;Cascão:banho,sujo;Magali:melancia,comilona;Emília:boneca,sítio;Cuca:jacaré,sítio;Carrossel:escola,Cirilo;Cirilo:Carrossel,apaixonado;Friends:sofá,amigos;
-    Lost:ilha,avião;Vikings:Ragnar,machado;Sherlock:lupa,Watson;Zorro:máscara,espada;Tarzan:selva,cipó;Gandalf:mago,cajado;Gollum:anel,precioso;Hobbit:anel,baixinho;
-    Dumbledore:Hogwarts,barba;Voldemort:nariz,Potter;Hermione:bruxa,inteligente;Yoda:verde,mestre;Jedi:sabre,força;Chewbacca:peludo,Solo;Barbie:boneca,rosa;Chaplin:bengala,mudo;
-    Mazzaropi:Jeca,caipira;Didi:trapalhão,Renato;Dedé:trapalhão,careca;Mussum:samba,trapalhão;Zacarias:peruca,trapalhão;Xuxa:rainha,baixinhos;Angélica:táxi,Huck;Eliana:dedinhos,domingo;
-    Faustão:domingo,videocassetadas;Gugu:banheira,domingo;Ratinho:bigode,SBT;Datena:Brasil,urgente;Hebe:selinho,sofá;Chacrinha:buzina,bacalhau;Bonner:jornal,noite;Marinete:diarista,Cláudia;
-    Carminha:Nina,lixão;Nazaré:tesoura,escada;Odete:maionese,Roitman;Sinhozinho:Malta,pulseira;Pantanal:Juma,onça;Juma:onça,Pantanal;Tieta:agreste,cabra;Bacurau:sertão,pássaro` },
-  musica: { nome: "Música e gospel", lista: `
-    Violão:cordas,madeira;Guitarra:elétrica,rock;Baixo:grave,cordas;Bateria:baquetas,celular;Piano:teclas,cauda;Teclado:instrumento,computador;Órgão:igreja,tubos;Sanfona:forró,Gonzaga;
-    Violino:arco,cordas;Violoncelo:arco,sentado;Viola:caipira,cordas;Cavaquinho:samba,pequeno;Bandolim:choro,cordas;Banjo:country,redondo;Ukulele:Havaí,pequeno;Harpa:anjo,cordas;
-    Flauta:sopro,doce;Clarinete:sopro,orquestra;Saxofone:jazz,sopro;Trompete:sopro,metal;Trombone:sopro,vara;Tuba:sopro,enorme;Gaita:boca,sopro;Oboé:sopro,palheta;
-    Pandeiro:samba,platinelas;Tambor:batuque,couro;Tamborim:samba,pequeno;Surdo:samba,grave;Cuíca:samba,gemido;Zabumba:forró,grave;Triângulo:forró,metal;Agogô:metal,duplo;
-    Chocalho:sacudir,bebê;Berimbau:capoeira,arame;Atabaque:couro,terreiro;Bongô:tambores,Cuba;Xilofone:teclas,baquetas;Castanhola:Espanha,dedos;Prato:bateria,comida;Baqueta:bateria,bastão;
-    Palheta:guitarra,dedo;Corda:violão,pular;Batuta:maestro,varinha;Diapasão:afinar,lá;Metrônomo:tempo,marcação;Partitura:notas,papel;Clave:sol,símbolo;Nota:dó,prova;
-    Bemol:semitom,abaixo;Sustenido:semitom,hashtag;Acorde:notas,violão;Escala:notas,degraus;Compasso:tempo,círculo;Ritmo:batida,dança;Melodia:canção,assobiar;Harmonia:acordes,equilíbrio;
-    Letra:canção,alfabeto;Refrão:repete,chiclete;Estrofe:versos,parte;Rima:versos,poeta;Verso:poema,linha;Tom:cor,Jobim;Agudo:fino,som;Grave:grosso,som;
-    Afinação:ajuste,instrumento;Improviso:hora,jazz;Solo:sozinho,guitarra;Dueto:dois,cantar;Trio:três,elétrico;Quarteto:quatro,grupo;Banda:grupo,rock;Orquestra:maestro,sinfonia;
-    Maestro:regência,batuta;Regente:coral,comanda;Cantor:voz,microfone;Baterista:baquetas,banda;Guitarrista:solo,banda;Pianista:teclas,clássico;Sanfoneiro:forró,nordeste;Violeiro:caipira,moda;
-    Compositor:criar,canção;Intérprete:voz,tradutor;Vocalista:frente,banda;Tenor:Pavarotti,voz;Soprano:aguda,ópera;Barítono:voz,média;Falsete:agudo,voz;Microfone:voz,karaokê;
-    Amplificador:guitarra,potência;Fone:ouvido,cabo;Caixa:som,papelão;Vinil:disco,agulha;Vitrola:disco,antiga;Disco:redondo,vinil;Fita:cassete,presente;Rádio:sintonia,estação;
-    Playlist:lista,Spotify;Spotify:streaming,verde;Karaokê:cantar,Japão;Videoclipe:gravação,MTV;Gravadora:contrato,discos;Álbum:faixas,figurinhas;Turnê:cidades,shows;Show:palco,ingresso;
-    Festival:palcos,vários;Palco:teatro,luzes;Camarim:artista,espelho;Bis:repetir,chocolate;Aplauso:palmas,plateia;Assobio:lábios,chamar;Serenata:janela,romântica;Samba:carnaval,Rio;
-    Pagode:mesa,Raça;Choro:Pixinguinha,lágrimas;Forró:nordeste,sanfona;Baião:Gonzaga,nordeste;Xote:forró,lento;Xaxado:Lampião,dança;Frevo:sombrinha,Pernambuco;Maracatu:Pernambuco,tambores;
-    Carimbó:Pará,saia;Ciranda:roda,Itamaracá;Axé:Bahia,trio;Lambada:Kaoma,sensual;Sertanejo:dupla,chapéu;Arrocha:sofrência,Bahia;Brega:Rossi,cafona;Piseiro:paredão,teclado;
-    Funk:Rio,batidão;Rap:rima,protesto;Trap:batida,jovem;Rock:guitarra,pesado;Punk:moicano,rebelde;Metal:pesado,cabeludos;Reggae:Jamaica,Marley;Jazz:Orleans,improviso;
-    Blues:triste,guitarra;Soul:alma,americano;Country:cowboy,Nashville;Pop:popular,Madonna;Eletrônica:DJ,festa;Salsa:Cuba,dança;Rumba:Cuba,dança;Bolero:romântico,Ravel;
-    Tango:Argentina,rosa;Valsa:debutante,Viena;Fado:Portugal,saudade;Flamenco:Espanha,castanholas;Ópera:lírico,teatro;Sinfonia:orquestra,Beethoven;Marchinha:carnaval,antiga;Bossa:Ipanema,nova;
-    Tropicália:Caetano,Gil;Repente:viola,improviso;Discoteca:globo,setenta;Carnaval:fevereiro,fantasia;Pixinguinha:Carinhoso,choro;Cartola:Mangueira,rosas;Gonzagão:sanfona,baião;Dominguinhos:sanfona,Pernambuco;
-    Caetano:baiano,leãozinho;Gil:baiano,ministro;Djavan:Alagoas,Oceano;Gal:baiana,Costa;Bethânia:baiana,irmã;Elis:Regina,gaúcha;Cazuza:Barão,exagerado;Tim:Maia,síndico;
-    Raul:Seixas,maluco;Belchior:Ceará,bigode;Fagner:Ceará,borbulhas;Alceu:Valença,anunciação;Alcione:marrom,Maranhão;Jobim:Tom,Ipanema;Vinicius:poetinha,Moraes;Toquinho:aquarela,violão;
-    Titãs:Epitáfio,banda;Skank:mineiros,banda;Sepultura:metal,cemitério;Anitta:Envolver,carioca;Ludmilla:funk,carioca;Pabllo:cantora,Vittar;Iza:Dona,carioca;Ivete:Sangalo,poeira;
-    Safadão:Wesley,cabelão;Alok:DJ,brasileiro;Marília:sofrência,goiana;Madonna:rainha,Vogue;Beyoncé:abelha,diva;Shakira:quadril,Colômbia;Rihanna:Barbados,umbrella;Adele:Hello,britânica;
-    Beatles:Liverpool,quatro;Queen:Freddie,rainha;Nirvana:Cobain,grunge;Coldplay:Yellow,pulseiras;Elvis:Presley,topete;Mozart:Áustria,prodígio;Beethoven:surdo,cachorro;Bach:barroco,alemão;
-    Chopin:polonês,piano;Vivaldi:estações,violino;Louvor:adoração,igreja;Adoração:louvor,joelhos;Gospel:evangélico,estilo;Levita:tribo,músico;Coral:vozes,mar;Hino:pátria,igreja;
-    Playback:gravado,fingir;Hillsong:Austrália,igreja;Cassiane:gospel,graus;Damares:gospel,sabor;Eyshila:gospel,cantora;Fernandinho:gospel,pop;Lauriete:gospel,capixaba;Raridade:gospel,Anderson;
-    Aleluia:Handel,glória;Trazendo:arca,gospel;Kemuel:gospel,grupo;Morada:gospel,casa;Oceanos:Hillsong,águas;Bruna:Karla,gospel;Aline:Barros,gospel` },
-  lugares: { nome: "Lugares do mundo", lista: `
-    Brasil:samba,futebol;Argentina:tango,Messi;Uruguai:Montevidéu,mate;Paraguai:Assunção,muamba;Chile:Santiago,comprido;Bolívia:altitude,lhama;Peru:Incas,Lima;Colômbia:Shakira,café;
-    Venezuela:Caracas,petróleo;Cuba:charuto,Havana;Jamaica:reggae,Bolt;Haiti:terremoto,Caribe;Panamá:canal,chapéu;México:tequila,sombreiro;Canadá:folha,frio;Portugal:bacalhau,Lisboa;
-    Espanha:touro,paella;França:Eiffel,croissant;Itália:bota,pizza;Alemanha:cerveja,Berlim;Inglaterra:rei,Londres;Escócia:saia,gaita;Irlanda:trevo,Patrício;Holanda:tulipas,moinhos;
-    Bélgica:chocolate,Bruxelas;Suíça:relógio,chocolate;Áustria:Viena,Mozart;Suécia:IKEA,Estocolmo;Noruega:bacalhau,fiordes;Dinamarca:Lego,vikings;Finlândia:sauna,Noel;Islândia:gelo,vulcões;
-    Polônia:Varsóvia,papa;Ucrânia:Kiev,guerra;Rússia:vodca,Moscou;Grécia:Olimpíadas,mitologia;Turquia:Istambul,novelas;Croácia:xadrez,Modric;Egito:pirâmides,Nilo;Marrocos:camelo,Casablanca;
-    Angola:Luanda,capoeira;Moçambique:Maputo,português;Nigéria:populoso,africano;Quênia:safári,corredores;Etiópia:café,africano;Israel:Jerusalém,judeus;Arábia:petróleo,deserto;Catar:Copa,Doha;
-    Irã:Teerã,persa;Iraque:Bagdá,guerra;Síria:Damasco,guerra;Líbano:cedro,Beirute;Afeganistão:Talibã,Cabul;Índia:Ganges,vaca;Paquistão:vizinho,asiático;China:muralha,dragão;
-    Japão:sushi,samurai;Coreia:kimchi,Seul;Vietnã:guerra,Hanói;Tailândia:Bangkok,elefantes;Indonésia:Bali,ilhas;Filipinas:Manila,ilhas;Austrália:canguru,Sydney;Mongólia:Khan,estepes;
-    Groenlândia:gelo,ilha;Lisboa:bonde,Tejo;Porto:vinho,navios;Madri:Real,capital;Barcelona:Gaudí,Messi;Paris:Eiffel,luz;Londres:rainha,Tâmisa;Roma:Coliseu,Papa;
-    Veneza:gôndola,canais;Milão:moda,Itália;Pisa:torre,torta;Florença:Itália,Renascimento;Nápoles:pizza,Maradona;Berlim:muro,Alemanha;Amsterdã:bicicletas,canais;Viena:valsa,Áustria;
-    Atenas:Partenon,Grécia;Istambul:Turquia,mesquitas;Moscou:Kremlin,vermelha;Cairo:Egito,pirâmides;Jerusalém:muro,santa;Dubai:luxo,xeique;Pequim:China,capital;Xangai:China,metrópole;
-    Tóquio:Japão,metrópole;Hiroshima:bomba,Japão;Seul:Coreia,capital;Sydney:Austrália,ópera;Miami:praia,Flórida;Orlando:Disney,parques;Chicago:touros,vento;Washington:capital,George;
-    Hollywood:cinema,letreiro;Havaí:colar,surfe;Alasca:frio,gelado;Texas:cowboy,petróleo;Califórnia:surfe,Hollywood;Toronto:Canadá,torre;Cancún:México,praia;Havana:Cuba,charuto;
-    Caracas:Venezuela,capital;Lima:Peru,fruta;Cusco:Peru,Incas;Bariloche:neve,Argentina;Montevidéu:Uruguai,capital;Assunção:Paraguai,capital;Bahia:acarajé,axé;Sergipe:menor,Aracaju;
-    Alagoas:Maceió,Djavan;Pernambuco:frevo,Recife;Paraíba:masculina,Campina;Ceará:humoristas,jangada;Piauí:Teresina,Capivara;Maranhão:lençóis,reggae;Pará:açaí,Belém;Amazonas:Manaus,rio;
-    Acre:dinossauros,Branco;Rondônia:Velho,Norte;Roraima:monte,Norte;Amapá:Macapá,Norte;Tocantins:Palmas,Jalapão;Goiás:pequi,sertanejo;Paraná:Curitiba,araucária;Brasília:capital,Niemeyer;
-    Salvador:Pelourinho,acarajé;Recife:pontes,tubarão;Olinda:bonecos,ladeiras;Fortaleza:Iracema,Ceará;Natal:dunas,dezembro;Maceió:Pajuçara,Alagoas;Aracaju:Sergipe,caranguejo;Teresina:calor,Piauí;
-    Belém:açaí,Círio;Manaus:indústrias,Amazonas;Macapá:Equador,Amapá;Palmas:Tocantins,mãos;Goiânia:sertanejo,pequi;Cuiabá:calor,Pantanal;Curitiba:ônibus,frio;Florianópolis:ilha,ostras;
-    Petrolina:uvas,sertão;Juazeiro:Cícero,Ivete;Caruaru:forró,barro;Ilhéus:cacau,Gabriela;Itabuna:cacau,Bahia;Garanhuns:frio,Pernambuco;Gravatá:frio,Pernambuco;Mossoró:Lampião,sal;
-    Sobral:Ceará,eclipse;Imperatriz:Maranhão,rainha;Marabá:Pará,castanha;Parintins:boi,Garantido;Santarém:Pará,Alter;Gramado:chocolate,Natal;Canela:Gramado,cascata;Blumenau:Oktoberfest,alemães;
-    Joinville:dança,Catarina;Londrina:café,Paraná;Campinas:Guarani,interior;Santos:porto,praia;Guarujá:praia,paulista;Ubatuba:praia,chuva;Barretos:rodeio,peão;Aparecida:basílica,romaria;
-    Petrópolis:imperial,serra;Búzios:Bardot,praia;Paraty:colonial,cachaça;Niterói:ponte,museu;Copacabana:calçadão,réveillon;Ipanema:garota,praia;Leblon:novela,praia;Rocinha:favela,Rio;
-    Corcovado:Cristo,morro;Maracanã:futebol,Rio;Tiradentes:mineira,histórica;Diamantina:Chica,chapada;Bonito:flutuação,grutas;Pantanal:onça,alagado;Amazônia:floresta,pulmão;Caatinga:cacto,sertão;
-    Cerrado:pequi,ipê;Sertão:seca,Lampião;Pampa:gaúcho,campo;Itaparica:ilha,Bahia;Pelourinho:Olodum,Salvador;Jericoacoara:vento,duna;Noronha:golfinhos,ilha;Nilo:rio,Egito;
-    Ganges:rio,Índia;Tejo:rio,Lisboa;Tâmisa:rio,Londres;Everest:montanha,altíssima;Himalaia:cordilheira,neve;Andes:cordilheira,condor;Alpes:esqui,Suíça;Vesúvio:vulcão,Pompeia;
-    Pompeia:Vesúvio,cinzas;Saara:deserto,África;Atacama:deserto,Chile;Sibéria:frio,Rússia;Patagônia:pinguins,sul;Antártida:pinguins,gelo;Ártico:urso,polo;Caribe:piratas,ilhas;
-    Galápagos:tartarugas,Darwin;Bali:Indonésia,praia;Maldivas:bangalô,ilhas;Coliseu:gladiador,Roma;Louvre:pirâmide,museu;Kremlin:Moscou,governo;Partenon:Grécia,colunas;Disneylândia:Mickey,parque;
-    Vaticano:papa,menor;Broadway:musicais,teatro;Chernobyl:nuclear,desastre;Europa:continente,França;África:continente,savana;Ásia:continente,maior;Oceania:continente,Austrália;América:continente,Colombo;
-    Atlântico:oceano,Brasil;Pacífico:oceano,maior;Mediterrâneo:mar,Grécia;Praia:areia,mar;Montanha:alta,escalar;Caverna:escura,morcego;Cachoeira:queda,rio;Floresta:árvores,mata;
-    Lagoa:água,parada;Oásis:deserto,palmeira;Pântano:lama,Shrek;Savana:leão,África;Vale:montanhas,entre;Duna:areia,vento;Mangue:caranguejo,lama;Baía:Guanabara,mar;
-    Golfo:mar,Pérsico` },
-  profissoes: { nome: "Profissões", lista: `
-    Médico:hospital,jaleco;Cirurgião:bisturi,operação;Pediatra:crianças,médico;Cardiologista:coração,médico;Dermatologista:pele,médico;Oftalmologista:olhos,médico;Ortopedista:ossos,gesso;Neurologista:cérebro,médico;
-    Ginecologista:mulher,médico;Psiquiatra:mente,médico;Anestesista:dormir,cirurgia;Obstetra:parto,bebê;Radiologista:chapa,exame;Enfermeira:injeção,hospital;Parteira:nascimento,bebê;Dentista:broca,sorriso;
-    Psicólogo:terapia,divã;Fisioterapeuta:reabilitação,exercícios;Fonoaudiólogo:fala,voz;Nutricionista:dieta,alimentação;Farmacêutico:remédio,balcão;Veterinário:animais,clínica;Socorrista:ambulância,emergência;Biólogo:natureza,vida;
-    Químico:laboratório,fórmulas;Físico:leis,Einstein;Matemático:números,cálculo;Astrônomo:telescópio,estrelas;Geógrafo:mapas,território;Historiador:passado,livros;Arqueólogo:escavação,Indiana;Geólogo:rochas,solo;
-    Meteorologista:chuva,previsão;Cientista:laboratório,descoberta;Astronauta:espaço,Lua;Professor:escola,quadro;Diretor:escola,filme;Pedagogo:ensino,crianças;Bibliotecário:livros,silêncio;Merendeira:escola,comida;
-    Advogado:tribunal,defesa;Juiz:martelo,sentença;Promotor:acusação,tribunal;Escrivão:delegacia,registro;Tabelião:cartório,assinatura;Delegado:polícia,chefe;Policial:viatura,algemas;Detetive:lupa,mistério;
-    Investigador:pistas,crime;Perito:laudo,crime;Carcereiro:prisão,chaves;Bombeiro:incêndio,mangueira;Soldado:quartel,guerra;Sargento:quartel,Garcia;General:exército,estrelas;Marinheiro:navio,mar;
-    Espião:segredo,Bond;Segurança:boate,terno;Vigilante:banco,noite;Porteiro:prédio,interfone;Zelador:prédio,manutenção;Síndico:condomínio,reunião;Engenheiro:obra,cálculo;Arquiteto:planta,projeto;
-    Pedreiro:tijolo,cimento;Servente:obra,ajudante;Pintor:tinta,quadro;Eletricista:fios,choque;Encanador:cano,vazamento;Marceneiro:móveis,madeira;Carpinteiro:madeira,telhado;Serralheiro:portão,ferro;
-    Ferreiro:bigorna,espeto;Soldador:máscara,faísca;Vidraceiro:janela,cortar;Gesseiro:teto,branco;Azulejista:cerâmica,parede;Topógrafo:terreno,medição;Mecânico:oficina,graxa;Borracheiro:pneu,calendário;
-    Funileiro:lataria,carro;Frentista:gasolina,posto;Motorista:volante,ônibus;Caminhoneiro:estrada,carga;Taxista:corrida,bandeira;Motoboy:entrega,trânsito;Entregador:pacote,bicicleta;Cobrador:ônibus,troco;
-    Maquinista:trem,trilhos;Piloto:avião,corrida;Aeromoça:avião,uniforme;Comissário:bordo,avião;Agricultor:roça,enxada;Agrônomo:lavoura,solo;Tratorista:máquina,lavoura;Vaqueiro:gado,gibão;
-    Peão:rodeio,xadrez;Boiadeiro:gado,berrante;Jardineiro:flores,tesoura;Florista:buquê,rosas;Apicultor:abelhas,mel;Pescador:rede,mentira;Lenhador:machado,árvore;Garimpeiro:ouro,bateia;
-    Minerador:mina,capacete;Domador:leão,circo;Adestrador:cães,treinar;Padeiro:madrugada,pão;Confeiteiro:bolo,decorar;Cozinheiro:panela,chapéu;Chef:restaurante,cozinha;Pizzaiolo:massa,forno;
-    Churrasqueiro:brasa,espeto;Garçom:bandeja,gorjeta;Barman:drinques,balcão;Barista:café,espuma;Açougueiro:carne,faca;Quitandeiro:verduras,frutas;Feirante:barraca,gritos;Sorveteiro:carrinho,gelado;
-    Pipoqueiro:carrinho,milho;Doceira:brigadeiro,festa;Baleiro:trem,doces;Vendedor:loja,comissão;Balconista:loja,atendimento;Camelô:rua,barraca;Lojista:loja,dono;Caixa:mercado,dinheiro;
-    Repositor:prateleira,mercado;Gerente:chefe,banco;Bancário:agência,dinheiro;Contador:impostos,histórias;Economista:mercado,finanças;Auditor:contas,fiscalizar;Fiscal:multa,vigia;Corretor:imóveis,venda;
-    Leiloeiro:martelo,lance;Secretária:agenda,telefone;Recepcionista:entrada,balcão;Telefonista:ligações,alô;Estagiário:aprendiz,café;Carteiro:cartas,cachorro;Gari:vassoura,laranja;Lixeiro:caminhão,coleta;
-    Faxineira:limpeza,balde;Diarista:limpeza,Marinete;Camareira:hotel,lençóis;Mordomo:mansão,culpado;Governanta:mansão,casa;Cozinheira:fogão,avental;Lavadeira:roupa,rio;Passadeira:ferro,roupa;
-    Babá:crianças,mamadeira;Cuidador:idosos,atenção;Costureira:agulha,máquina;Alfaiate:terno,medida;Estilista:desfile,moda;Modelo:passarela,foto;Bordadeira:linha,bastidor;Sapateiro:sola,conserto;
-    Cabeleireiro:tesoura,salão;Barbeiro:navalha,trânsito;Manicure:unhas,esmalte;Maquiador:pincel,batom;Tatuador:agulha,tinta;Joalheiro:anel,brilhante;Ourives:ouro,joia;Relojoeiro:ponteiros,conserto;
-    Chaveiro:cópia,porta;Artesão:manual,feira;Oleiro:barro,vaso;Escultor:estátua,pedra;Desenhista:lápis,papel;Fotógrafo:câmera,casamento;Cinegrafista:filmar,câmera;Cineasta:filme,direção;
-    Jornalista:notícia,entrevista;Repórter:rua,microfone;Radialista:rádio,voz;Locutor:rodeio,voz;Dublador:voz,filme;Escritor:livro,autor;Poeta:versos,rima;Editor:livro,vídeo;
-    Publicitário:propaganda,criativo;Designer:gráfico,criativo;Programador:código,computador;Hacker:invasão,computador;Influenciador:seguidores,Instagram;Youtuber:canal,vídeos;Ator:novela,personagem;Humorista:piada,riso;
-    Palhaço:nariz,circo;Mágico:cartola,coelho;Malabarista:bolinhas,semáforo;Trapezista:circo,altura;Equilibrista:corda,circo;Ventríloquo:boneco,voz;Bailarina:sapatilha,ponta;Dançarino:ritmo,palco;
-    Coreógrafo:passos,dança;Músico:instrumento,notas;Maestro:orquestra,batuta;Goleiro:luvas,gol;Atleta:treino,medalha;Treinador:time,apito;Jóquei:cavalo,corrida;Toureiro:capa,Espanha;
-    Mergulhador:cilindro,mar;Vereador:cidade,câmara;Diplomata:embaixada,Itamaraty;Coveiro:cemitério,pá;Taxidermista:empalhar,animais;Vidente:futuro,bola;Benzedeira:arruda,reza;Tradutor:idiomas,texto;
-    Despachante:Detran,documentos;Estivador:porto,carga;Sommelier:vinho,taça;Massagista:relaxar,costas;Engraxate:sapato,brilho;Flanelinha:carro,vaga;Dedetizador:baratas,veneno;Ferramenteiro:molde,indústria;
-    Torneiro:Lula,metal;Metalúrgico:fábrica,sindicato;Operário:fábrica,trabalhador` },
-  objetos: { nome: "Objetos", lista: `
-    Geladeira:fria,cozinha;Fogão:panela,bocas;Forno:assar,quente;Liquidificador:suco,hélice;Batedeira:bolo,massa;Torradeira:pão,saltar;Cafeteira:pó,acordar;Coador:café,pano;
-    Sanduicheira:misto,quente;Panela:fogão,tampa;Frigideira:ovo,rasa;Caçarola:cozinhar,alça;Chaleira:água,apito;Bule:café,bico;Garfo:dentes,espetar;Colher:sopa,concha;
-    Faca:corte,lâmina;Prato:comida,redondo;Copo:beber,vidro;Xícara:café,pires;Pires:xícara,apoio;Caneca:chope,alça;Taça:vinho,brinde;Jarra:suco,alça;
-    Garrafa:gargalo,vidro;Tigela:sopa,funda;Bandeja:garçom,servir;Travessa:servir,rua;Concha:feijão,mar;Escumadeira:furos,fritura;Espátula:bolo,virar;Ralador:queijo,coco;
-    Peneira:farinha,furinhos;Funil:gargalo,cone;Pilão:socar,alho;Assadeira:forno,frango;Abridor:lata,garrafa;Canudo:suco,chupar;Palito:dente,sorvete;Guardanapo:boca,papel;
-    Avental:cozinha,amarrar;Saleiro:mesa,tempero;Marmita:almoço,trabalho;Lancheira:escola,merenda;Lixeira:lixo,tampa;Vassoura:bruxa,varrer;Rodo:água,puxar;Balde:água,alça;
-    Esfregão:chão,molhado;Pá:cavar,lixo;Esponja:louça,Bob;Detergente:louça,espuma;Sabão:roupa,espuma;Desinfetante:banheiro,cheiro;Aspirador:pó,barulho;Espanador:pó,penas;
-    Varal:roupa,sol;Pregador:roupa,varal;Cabide:armário,camisa;Cesto:roupa,basquete;Bacia:água,lavar;Tanque:lavar,guerra;Torneira:água,pingar;Chuveiro:banho,quente;
-    Banheira:espuma,banho;Pia:louça,torneira;Privada:descarga,banheiro;Descarga:vaso,água;Ralo:água,buraco;Espelho:reflexo,vaidade;Sabonete:banho,cheiroso;Xampu:cabelo,espuma;
-    Condicionador:cabelo,macio;Desodorante:axila,cheiro;Perfume:cheiro,frasco;Toalha:banho,secar;Escova:dentes,cabelo;Pente:cabelo,dentes;Secador:cabelo,vento;Chapinha:cabelo,alisar;
-    Grampo:cabelo,prender;Presilha:cabelo,prender;Barbeador:barba,lâmina;Navalha:barbeiro,afiada;Pinça:sobrancelha,tirar;Lixa:unha,áspera;Esmalte:unha,cor;Batom:lábios,vermelho;
-    Rímel:cílios,maquiagem;Cama:dormir,quarto;Colchão:molas,dormir;Travesseiro:cabeça,dormir;Lençol:cama,fantasma;Cobertor:frio,cama;Edredom:frio,fofo;Fronha:travesseiro,capa;
-    Berço:bebê,grades;Beliche:dois,escadinha;Rede:balançar,nordeste;Mosquiteiro:véu,cama;Armário:roupas,portas;Cômoda:gavetas,quarto;Gaveta:puxar,meias;Estante:livros,sala;
-    Prateleira:parede,mercado;Sofá:sala,televisão;Poltrona:confortável,vovô;Cadeira:sentar,pernas;Banco:praça,sentar;Banqueta:balcão,alta;Mesa:quatro,jantar;Tapete:chão,Aladdin;
-    Cortina:janela,pano;Persiana:janela,lâminas;Almofada:sofá,fofa;Quadro:parede,pintura;Vaso:flores,barro;Vela:apagão,aniversário;Castiçal:suporte,velas;Lustre:teto,cristal;
-    Abajur:cabeceira,luz;Lâmpada:luz,ideia;Lanterna:escuro,pilha;Lampião:querosene,cangaço;Pilha:energia,controle;Tomada:parede,plugue;Interruptor:luz,parede;Extensão:fio,tomada;
-    Ventilador:vento,hélices;Aquecedor:frio,calor;Televisão:novela,tela;Celular:ligar,tela;Carregador:bateria,fio;Tablet:tela,toque;Computador:teclado,digital;Notebook:portátil,tela;
-    Mouse:clique,rato;Teclado:letras,digitar;Impressora:papel,tinta;Calculadora:contas,números;Relógio:horas,ponteiros;Despertador:manhã,barulho;Cronômetro:tempo,corrida;Ampulheta:areia,tempo;
-    Termômetro:febre,temperatura;Balança:peso,justiça;Campainha:porta,visita;Interfone:prédio,portaria;Porta:entrada,maçaneta;Maçaneta:porta,girar;Fechadura:chave,porta;Chave:abrir,porta;
-    Chaveiro:argola,penduricalho;Cadeado:trancar,portão;Corrente:elos,bicicleta;Janela:vidro,vento;Portão:garagem,entrada;Escada:degraus,subir;Capacho:porta,pés;Cofre:dinheiro,senha;
-    Cofrinho:porquinho,moedas;Martelo:prego,bater;Prego:martelo,parede;Parafuso:rosca,girar;Alicate:apertar,cortar;Serrote:madeira,cortar;Furadeira:buraco,barulho;Trena:medir,metro;
-    Machado:lenha,cortar;Enxada:roça,capinar;Foice:cortar,morte;Facão:mato,cortar;Ancinho:folhas,jardim;Regador:plantas,água;Mangueira:jardim,água;Pincel:tinta,artista;
-    Cola:grudar,escola;Durex:fita,transparente;Barbante:amarrar,fio;Corda:nó,pular;Tesoura:cortar,cabelo;Agulha:linha,furar;Alfinete:furar,costura;Dedal:costura,dedo;
-    Botão:camisa,apertar;Zíper:calça,fechar;Velcro:gruda,tênis;Caneta:escrever,tinta;Lápis:grafite,escrever;Borracha:apagar,escola;Apontador:lápis,lâmina;Caderno:folhas,escola;
-    Livro:páginas,ler;Agenda:compromissos,datas;Régua:medir,trinta;Transferidor:ângulos,escola;Compasso:círculo,ponta;Estojo:lápis,guardar;Mochila:costas,escola;Lousa:giz,professor;
-    Giz:lousa,branco;Grampeador:papéis,prender;Clipe:papel,prender;Carimbo:tinta,bater;Envelope:carta,fechar;Selo:carta,colar;Jornal:notícias,papel;Revista:capa,fotos;
-    Pasta:documentos,dente;Prancheta:técnico,apoiar;Óculos:enxergar,lentes;Lupa:aumentar,detetive;Binóculo:longe,olhos;Carteira:dinheiro,bolso;Bolsa:mulher,alça;Mala:viagem,rodinhas;
-    Sacola:compras,mercado;Anel:dedo,joia;Aliança:casamento,dedo;Colar:pescoço,joia;Brinco:orelha,par;Pulseira:braço,enfeite;Broche:roupa,enfeite;Boné:cabeça,aba;
-    Chapéu:cabeça,cowboy;Cinto:calça,fivela;Gravata:terno,pescoço;Luva:mão,frio;Cachecol:pescoço,frio;Meia:pé,par;Sapato:pé,cadarço;Cadarço:amarrar,tênis;
-    Chinelo:dedo,Havaianas;Sandália:pé,verão;Bota:cano,chuva;Tamanco:madeira,barulho;Leque:abanar,Espanha;Peruca:cabelo,falso;Bengala:apoio,idoso;Muleta:apoio,perna;
-    Seringa:injeção,agulha;Curativo:machucado,colar;Estetoscópio:coração,médico;Extintor:fogo,vermelho;Pneu:borracha,furar;Volante:dirigir,girar;Buzina:barulho,trânsito;Capacete:moto,cabeça;
-    Retrovisor:espelho,atrás;Dado:sorte,seis;Baralho:cartas,truco;Dominó:pedras,pontinhos;Pião:girar,corda;Pipa:vento,linha;Boneca:menina,brincar;Bambolê:cintura,girar;
-    Balão:festa,estourar;Apito:soprar,juiz;Chocalho:bebê,barulho;Chupeta:bebê,boca;Mamadeira:bebê,leite;Fralda:bebê,trocar;Barraca:acampar,lona;Boia:flutuar,braço;
-    Isopor:gelo,branco;Moringa:barro,água;Pote:tampa,guardar;Isqueiro:fogo,acender;Fósforo:caixinha,riscar;Cinzeiro:cigarro,cinzas;Cachimbo:fumaça,Saci;Berrante:boi,soprar;
-    Sela:cavalo,montar;Ferradura:sorte,cavalo;Gaiola:pássaro,grades;Aquário:peixe,vidro;Coleira:cachorro,pescoço;Ratoeira:queijo,armadilha;Espantalho:corvos,palha;Âncora:navio,fundo;
-    Remo:barco,braços;Arco:flecha,Robin;Flecha:arco,alvo;Escudo:proteção,guerreiro;Algema:prisão,pulso` },
-  esportes: { nome: "Outros esportes", lista: `
-    Vôlei:rede,saque;Basquete:cesta,Jordan;Handebol:mãos,gol;Tênis:raquete,Guga;Badminton:peteca,raquete;Squash:parede,raquete;Rúgbi:oval,tackle;Beisebol:taco,luva;
-    Golfe:taco,buraco;Críquete:taco,Índia;Hóquei:taco,gelo;Futevôlei:praia,pés;Peteca:penas,palma;Frescobol:praia,raquete;Queimada:bola,escola;Natação:piscina,touca;
-    Mergulho:mar,cilindro;Surfe:onda,Medina;Bodyboard:prancha,deitado;Windsurf:prancha,vela;Kitesurf:pipa,prancha;Vela:vento,barco;Remo:barco,braços;Canoagem:rio,remo;
-    Caiaque:remo,rio;Rafting:bote,corredeira;Esqui:neve,montanha;Snowboard:prancha,neve;Patinação:gelo,rodinhas;Trenó:neve,cachorros;Curling:vassoura,gelo;Atletismo:corrida,pista;
-    Maratona:quilômetros,corrida;Triatlo:três,Ironman;Decatlo:dez,provas;Pentatlo:cinco,provas;Revezamento:bastão,equipe;Bastão:revezamento,passar;Barreiras:pular,corrida;Salto:distância,sapato;
-    Arremesso:lançar,cesta;Dardo:alvo,lançar;Martelo:lançar,girar;Ginástica:Daiane,acrobacia;Argolas:Zanetti,pendurado;Trampolim:pular,piscina;Judô:quimono,Japão;Caratê:Miyagi,quimono;
-    Taekwondo:chutes,Coreia;Capoeira:berimbau,Bahia;Boxe:luvas,Tyson;Sumô:gordos,Japão;Esgrima:espada,máscara;Kickboxing:chutes,luvas;MMA:octógono,Anderson;Hipismo:cavalo,obstáculos;
-    Rodeio:touro,Barretos;Vaquejada:boi,nordeste;Turfe:cavalos,apostas;Polo:cavalo,camisa;Tourada:Espanha,capa;Ciclismo:pedal,capacete;Skate:rodinhas,manobra;Patins:rodinhas,pés;
-    Patinete:empurrar,rodinhas;Motocross:saltos,lama;Rali:Dakar,carro;Kart:pequeno,corrida;Automobilismo:carros,Senna;Escalada:montanha,corda;Alpinismo:montanha,neve;Rapel:corda,descer;
-    Trilha:mato,caminhada;Parkour:pular,cidade;Tirolesa:cabo,deslizar;Paraquedismo:avião,queda;Parapente:voar,montanha;Balonismo:cesto,voar;Slackline:fita,equilíbrio;Caminhada:andar,passos;
-    Corrida:tênis,velocidade;Musculação:pesos,academia;Halterofilismo:peso,levantar;Crossfit:intenso,box;Pilates:postura,bola;Zumba:dança,academia;Spinning:bicicleta,academia;Hidroginástica:piscina,idosos;
-    Alongamento:esticar,antes;Agachamento:pernas,descer;Abdominal:barriga,exercício;Flexão:braços,chão;Supino:peito,barra;Polichinelo:pular,braços;Esteira:correr,academia;Halter:peso,braço;
-    Barra:pendurar,academia;Tatame:judô,chão;Ringue:cordas,luta;Octógono:luta,oito;Nocaute:apagar,luta;Golpe:luta,acertar;Quimono:faixa,Japão;Faixa:preta,cintura;
-    Cinturão:campeão,luta;Ippon:judô,perfeito;Round:luta,assalto;Xadrez:tabuleiro,rainha;Damas:tabuleiro,peças;Dominó:pedras,praça;Gamão:tabuleiro,dados;Sinuca:taco,caçapa;
-    Bilhar:taco,mesa;Boliche:pinos,bola;Bocha:bola,italianos;Pebolim:bonecos,mesa;Pôquer:cartas,blefe;Truco:cartas,seis;Buraco:cartas,rua;Videogame:console,controle;
-    Amarelinha:pular,céu;Saque:vôlei,banco;Bloqueio:rede,mãos;Cortada:vôlei,forte;Manchete:vôlei,jornal;Levantador:vôlei,Bruninho;Oposto:vôlei,contrário;Enterrada:cesta,aro;
-    Cesta:basquete,Páscoa;Garrafão:basquete,água;Pivô:basquete,alto;Armador:basquete,criador;Drible:quicar,passar;Raquete:tênis,cordas;Taco:golfe,assoalho;Backhand:tênis,golpe;
-    Quadra:ginásio,linhas;Ginásio:coberto,quadra;Piscina:água,cloro;Raia:piscina,peixe;Pista:corrida,dança;Pódio:três,medalha;Medalha:ouro,pescoço;Troféu:campeão,taça;
-    Recorde:superar,marca;Olimpíadas:anéis,quatro;Paralimpíadas:deficientes,superação;Tocha:olímpica,fogo;Delegação:atletas,país;Doping:proibido,exame;Cronômetro:tempo,parar;Largada:início,corrida;
-    Chegada:linha,final;Bandeirada:quadriculada,vitória;Boxes:pneus,parada;Ultrapassagem:passar,frente;Capacete:proteção,cabeça;Joelheira:proteção,perna;Cotoveleira:proteção,braço;Touca:natação,cabeça;
-    Maiô:natação,mulher;Sunga:praia,homem;Prancha:surfe,parafina;Snorkel:respirar,mergulho;Paraquedas:salto,abrir;Academia:treino,espelho;Treinador:instrui,apito;Atleta:esporte,treino;
-    Ginasta:flexível,Rebeca;Nadador:Cielo,piscina;Corredor:pista,casa;Lutador:ringue,golpes;Surfista:onda,prancha;Skatista:Rayssa,manobra;Tenista:Guga,quadra;Jogador:time,contrato;
-    Campeão:primeiro,troféu;Senna:capacete,Fórmula;Piquet:Fórmula,tricampeão;Barrichello:Ferrari,segundo;Massa:Ferrari,Felipe;Hamilton:Mercedes,inglês;Schumacher:Ferrari,alemão;Verstappen:holandês,tetracampeão;
-    Guga:saibro,catarinense;Federer:suíço,tênis;Nadal:saibro,espanhol;Djokovic:sérvio,tênis;Sharapova:russa,tênis;Bolt:raio,Jamaica;Phelps:piscina,medalhas;Cielo:nadador,cinquenta;
-    Jordan:Bulls,tênis;Kobe:Lakers,basquete;LeBron:Lakers,rei;Pelé:rei,futebol;Hortência:rainha,basquete;Paula:Magic,basquete;Oscar:cestinha,basquete;Bernardinho:nervoso,vôlei;
-    Giba:vôlei,ponteiro;Tyson:orelha,boxe;Popó:baiano,boxe;Ali:borboleta,boxe;Minotauro:MMA,baiano;Medina:surfista,Maresias;Italo:surfista,potiguar;Rayssa:fadinha,skate;
-    Rebeca:ginasta,ouro;Daiane:ginasta,brasileirinho;Biles:ginasta,americana;Zanetti:argolas,ouro;Scheidt:vela,Robert;Rafaela:judô,ouro` },
+  biblico: { nome: "Bíblico",
+    facil: `
+      Adão:primeiro,costela;Eva:mulher,fruto;Éden:jardim,paraíso;Serpente:tentação,rasteja;Caim:assassino,irmão;Abel:vítima,irmão;Noé:barco,animais;Arca:salvação,madeira;
+      Dilúvio:chuva,água;Pomba:ave,paz;Babel:torre,confusão;Abraão:pai,fé;Sara:riso,estéril;Isaque:sacrifício,filho;Jacó:gêmeo,escada;José:sonhador,túnica;
+      Túnica:roupa,colorida;Egito:Nilo,escravidão;Faraó:rei,teimoso;Pirâmide:faraó,triângulo;Moisés:cajado,libertador;Cesto:bebê,rio;Cajado:pastor,vara;Praga:castigo,dez;
+      Gafanhoto:inseto,nuvem;Rã:verde,pula;Piolho:cabeça,coceira;Trevas:escuridão,noite;Páscoa:libertação,cordeiro;Cordeiro:ovelha,inocente;Êxodo:saída,livro;Deserto:areia,quarenta;
+      Mandamento:lei,dez;Bezerro:ouro,idolatria;Tenda:acampamento,lona;Altar:oferta,pedra;Véu:templo,rasgou;Dízimo:décimo,oferta;Sábado:descanso,sétimo;Mel:abelha,doce;
+      Muralha:cidade,proteção;Trombeta:sopro,anúncio;Espião:segredo,disfarce;Sansão:força,cabelo;Dalila:traidora,tesoura;Rute:moabita,nora;Samuel:profeta,chamado;Davi:pastor,harpa;
+      Golias:gigante,filisteu;Gigante:enorme,altura;Harpa:cordas,anjo;Salomão:sábio,templo;Sabedoria:conhecimento,dom;Templo:sagrado,construção;Viúva:marido,oferta;Azeite:oliva,óleo;
+      Osso:esqueleto,cachorro;Daniel:cova,sonhos;Leão:juba,cova;Cova:buraco,leões;Jonas:peixe,fuga;Baleia:mar,Jonas;Ester:rainha,coragem;Jó:sofrimento,feridas;
+      Paciência:espera,calma;Salmo:cântico,Davi;Provérbio:ditado,conselho;Gênesis:começo,criação;Números:censo,matemática;Juízes:líderes,Débora;Profeta:mensagem,futuro;Anjo:asas,mensageiro;
+      Gabriel:anjo,anúncio;Miguel:arcanjo,guerreiro;Satanás:inimigo,acusador;Demônio:mal,expulsar;Pecado:erro,desobediência;Maria:mãe,virgem;Isabel:prima,Batista;Belém:nascimento,cidade;
+      Manjedoura:berço,estábulo;Estábulo:animais,nascimento;Estrela:brilho,magos;Mago:presente,oriente;Ouro:metal,presente;Herodes:rei,cruel;Nazaré:cidade,Jesus;Carpinteiro:madeira,José;
+      Batismo:água,mergulho;Poço:água,fundo;Jerusalém:santa,templo;Jesus:salvador,Nazaré;Salvador:resgate,Bahia;Pedro:pedra,chaves;João:amado,Batista;Tomé:dúvida,dedo;
+      Mateus:impostos,evangelho;Judas:traidor,moedas;Beijo:lábios,traição;Marcos:evangelho,curto;Lucas:médico,evangelho;Evangelho:notícia,boa;Multiplicação:pães,peixes;Tempestade:mar,vento;
+      Milagre:impossível,cura;Vinho:uva,Caná;Semeador:terra,grãos;Semente:planta,terra;Trigo:pão,espiga;Ovelha:perdida,lã;Pastor:rebanho,igreja;Porco:lama,rosa;
+      Zaqueu:baixinho,árvore;Lázaro:ressuscitou,Betânia;Marta:ocupada,cozinha;Cálice:taça,vinho;Ceia:jantar,última;Traição:Judas,infidelidade;Galo:canto,madrugada;Espada:lâmina,guerreiro;
+      Chicote:açoite,couro;Espinho:rosa,coroa;Coroa:rei,cabeça;Cruz:madeira,símbolo;Paulo:cartas,Tarso;Roma:império,Itália;Apocalipse:fim,revelação;Dragão:fogo,cauda;
+      Besta:marca,Apocalipse;Oração:joelhos,conversa;Jejum:fome,abstinência;Louvor:música,adoração;Testamento:herança,antigo;Versículo:trecho,capítulo;Israel:povo,Jacó;Tribo:doze,índios;
+      Perdão:desculpa,setenta;Salvação:resgate,eterna;Reino:rei,céus`,
+    medio: `
+      Matusalém:velho,longevidade;Corvo:ave,preto;Ló:sobrinho,Sodoma;Sodoma:fogo,destruição;Rebeca:camelos,gêmeos;Esaú:peludo,caçador;Lentilha:guisado,primogenitura;Raquel:amada,pastora;
+      Lia:irmã,trocada;Levi:sacerdotes,tribo;Judá:tribo,leão;Benjamim:caçula,copo;Potifar:oficial,esposa;Arão:irmão,sacerdote;Miriã:irmã,tamborim;Sarça:fogo,planta;
+      Granizo:gelo,chuva;Primogênito:primeiro,filho;Maná:pão,céu;Codorna:ave,carne;Sinai:monte,lei;Tábua:pedra,lei;Ídolo:estátua,falso;Tabernáculo:tenda,adoração;
+      Incenso:fumaça,perfume;Sacerdote:templo,Levi;Sacrifício:entrega,altar;Aliança:pacto,anel;Canaã:prometida,terra;Jumenta:Balaão,montaria;Josué:sucessor,sol;Jericó:muralha,trombetas;
+      Raabe:Jericó,cordão;Débora:juíza,palmeira;Gideão:trezentos,lã;Lã:ovelha,orvalho;Filisteu:inimigo,Golias;Noemi:sogra,amarga;Boaz:campo,resgatador;Espiga:trigo,milho;
+      Ana:estéril,oração;Saul:rei,ciumento;Jônatas:amigo,príncipe;Absalão:cabelo,rebelde;Sabá:rainha,visita;Cedro:madeira,Líbano;Jezabel:rainha,má;Elias:profeta,carruagem;
+      Carruagem:cavalos,rodas;Eliseu:profeta,sucessor;Lepra:pele,doença;Isaías:profeta,Messias;Jeremias:profeta,choro;Ezequiel:profeta,ossos;Sadraque:fornalha,Mesaque;Fornalha:fogo,quente;
+      Nabucodonosor:rei,estátua;Babilônia:exílio,império;Exílio:longe,cativeiro;Zacarias:mudo,sacerdote;Neemias:muros,copeiro;Hamã:vilão,forca;Forca:corda,pescoço;Vaidade:espelho,orgulho;
+      Levítico:leis,sacerdotes;Deuteronômio:quinto,repetição;Crônicas:reis,história;Profecia:futuro,anúncio;Arcanjo:Miguel,chefe;Querubim:asas,arca;Lúcifer:queda,orgulho;Jordão:rio,batismo;
+      Galileia:mar,região;Samaritano:bondoso,estrada;Messias:ungido,esperado;Emanuel:Deus,conosco;Apóstolo:doze,enviado;Discípulo:aluno,seguidor;André:pescador,Pedro;Tiago:apóstolo,irmão;
+      Filipe:apóstolo,etíope;Parábola:história,ensino;Mostarda:amarela,minúscula;Pródigo:filho,volta;Talento:habilidade,moeda;Figueira:figos,seca;Videira:uvas,ramos;Fariseu:hipócrita,lei;
+      Publicano:impostos,Mateus;Nicodemos:noite,renascer;Madalena:Maria,sepulcro;Paralítico:maca,telhado;Hosana:ramos,entrada;Oliveira:azeitona,monte;Pilatos:mãos,governador;Barrabás:solto,ladrão;
+      Calvário:monte,cruz;Gólgota:caveira,cruz;Sepulcro:túmulo,vazio;Ressurreição:vida,domingo;Pentecostes:línguas,fogo;Saulo:perseguidor,Paulo;Damasco:estrada,luz;Ananias:mentira,Safira;
+      Barnabé:companheiro,encorajador;Silas:prisão,Paulo;Timóteo:jovem,carta;Naufrágio:navio,afundar;Hebreus:carta,povo;Romanos:império,carta;Selo:carta,sete;Graça:favor,imerecida;
+      Hebreu:povo,língua;Arrependimento:remorso,mudança`,
+    dificil: `
+      Enoque:arrebatado,andou;Ismael:deserto,filho;Agar:serva,egípcia;Gomorra:Sodoma,enxofre;Melquisedeque:rei,sacerdote;Labão:sogro,enganador;Rúben:primogênito,Jacó;Simeão:tribo,irmão;
+      Efraim:tribo,neto;Manassés:tribo,neto;Joquebede:mãe,cesto;Zípora:esposa,Midiã;Jetro:sogro,conselho;Candelabro:velas,sete;Holocausto:queimado,oferta;Primícias:primeiros,colheita;
+      Jubileu:cinquenta,festa;Circuncisão:oitavo,sinal;Balaão:jumenta,profeta;Calebe:espia,corajoso;Baraque:comandante,Débora;Jael:estaca,martelo;Midianita:inimigo,Gideão;Jefté:voto,filha;
+      Eli:sacerdote,velho;Funda:pedra,arremesso;Mical:princesa,Davi;Abigail:sábia,Nabal;Nabal:tolo,rico;Urias:soldado,traído;Betsabá:banho,Salomão;Natã:profeta,repreensão;
+      Roboão:filho,divisão;Jeroboão:reino,divisão;Acabe:rei,vinha;Nabote:vinha,injustiça;Baal:ídolo,falso;Carmelo:monte,fogo;Redemoinho:vento,giro;Botija:vaso,azeite;
+      Naamã:leproso,mergulho;Geazi:servo,ganância;Ezequias:rei,relógio;Josias:rei,menino;Mesaque:fornalha,Sadraque;Abednego:fornalha,amigo;Belsazar:banquete,parede;Dario:rei,decreto;
+      Pérsia:império,Ester;Oseias:profeta,Gômer;Joel:profeta,gafanhotos;Amós:profeta,boiadeiro;Obadias:profeta,curto;Nínive:cidade,arrependimento;Miqueias:profeta,Belém;Naum:profeta,Nínive;
+      Habacuque:profeta,perguntas;Sofonias:profeta,Judá;Ageu:profeta,reconstrução;Malaquias:último,dízimos;Esdras:escriba,retorno;Mardoqueu:primo,porteiro;Vasti:rainha,recusa;Assuero:rei,banquete;
+      Eclesiastes:tempo,Salomão;Cantares:amor,noivos;Lamentações:choro,livro;Serafim:asas,Isaías;Mirra:presente,amarga;Cafarnaum:cidade,Pedro;Betânia:Lázaro,Marta;Betel:pedra,Jacó;
+      Betesda:tanque,cura;Siloé:tanque,cego;Samaria:poço,região;Sião:monte,Jerusalém;Judeia:região,deserto;Bartolomeu:apóstolo,Natanael;Tadeu:apóstolo,doze;Matias:substituto,sorteio;
+      Caná:casamento,vinho;Joio:trigo,falso;Saduceu:fariseu,templo;Escriba:copista,lei;Jairo:filha,sinagoga;Bartimeu:cego,capa;Getsêmani:jardim,agonia;Malco:orelha,servo;
+      Caifás:sacerdote,julgamento;Cireneu:ajuda,cruz;Centurião:romano,cem;Emaús:caminho,discípulos;Ascensão:subida,nuvem;Estêvão:mártir,pedras;Tarso:Paulo,cidade;Safira:pedra,Ananias;
+      Tito:Creta,carta;Filemom:carta,Onésimo;Onésimo:escravo,fugitivo;Lídia:púrpura,vendedora;Priscila:Áquila,tendas;Áquila:tendas,marido;Apolo:eloquente,pregador;Dorcas:costureira,viúvas;
+      Cornélio:centurião,gentio;Êutico:janela,sono;Malta:ilha,víbora;Corinto:cidade,carta;Éfeso:Diana,cidade;Filipos:cidade,carcereiro;Tessalônica:cidade,carta;Colossos:cidade,carta;
+      Antioquia:cristãos,cidade;Atenas:Grécia,filósofos;Gálatas:carta,fruto;Patmos:ilha,João;Laodiceia:morna,igreja;Armagedom:batalha,fim;Alfa:primeiro,letra;Ômega:último,letra;
+      Epístola:carta,Paulo;Pergaminho:couro,antigo` },
+  religiao: { nome: "Religião",
+    facil: `
+      Fé:crença,confiança;Missa:padre,domingo;Culto:pastor,igreja;Igreja:sino,fiéis;Capela:pequena,igreja;Catedral:bispo,enorme;Santuário:romaria,sagrado;Convento:freiras,clausura;
+      Vaticano:Roma,Papa;Padre:batina,missa;Papa:Vaticano,Francisco;Bispo:mitra,xadrez;Freira:hábito,convento;Monge:careca,mosteiro;Coroinha:menino,altar;Santo:auréola,imagem;
+      Diabo:chifres,tridente;Cristão:Jesus,seguidor;Católico:papa,missa;Evangélico:culto,crente;Judeu:Torá,Israel;Muçulmano:Alá,Meca;Ateu:descrente,Deus;Bíblia:livro,sagrada;
+      Sermão:pregação,montanha;Sino:badalo,igreja;Vela:chama,cera;Crucifixo:Jesus,parede;Terço:contas,rezar;Medalha:peito,vencedor;Imagem:estátua,foto;Hábito:freira,costume;
+      Auréola:anjo,luz;Comunhão:hóstia,primeira;Confissão:pecados,padre;Casamento:noiva,aliança;Oferta:contribuição,promoção;Procissão:andor,caminhada;Hino:nacional,canto;Coral:vozes,grupo;
+      Aleluia:alegria,sábado;Amém:final,concordo;Bênção:proteção,vó;Promessa:cumprir,santo;Catequese:crianças,aula;Natal:dezembro,presente;Presépio:manjedoura,miniatura;Cinzas:quarta,queimado;
+      Ramos:palmas,domingo;Finados:novembro,cemitério;Culpa:remorso,consciência;Tentação:desejo,resistir;Caridade:doação,ajudar;Humildade:simplicidade,modéstia;Gratidão:obrigado,reconhecimento;Esperança:verde,última;
+      Bondade:gentileza,coração;Justiça:balança,tribunal;Gula:comer,exagero;Inveja:cobiça,olho;Ira:raiva,fúria;Preguiça:rede,bicho;Alma:espírito,gêmea;Espírito:fantasma,santo;
+      Céu:azul,nuvens;Paraíso:perfeito,Éden;Inferno:fogo,quente;Buda:barriga,iluminado;Alá:Deus,árabe;Fátima:pastorinhos,Portugal;Aparecida:padroeira,rio;Ioga:postura,alongamento;
+      Iemanjá:mar,rainha;Axé:energia,Bahia;Sagrado:santo,divino;Voto:eleição,castidade`,
+    medio: `
+      Mesquita:islã,minarete;Sinagoga:judeus,templo;Mosteiro:monges,silêncio;Paróquia:comunidade,padre;Terreiro:candomblé,chão;Arcebispo:superior,diocese;Cardeal:conclave,vermelho;Frei:franciscano,irmão;
+      Médium:espíritos,vidente;Missionário:viagem,evangelizar;Evangelista:pregador,Mateus;Catequista:professora,crianças;Devoto:fiel,santo;Peregrino:caminhante,viajante;Romeiro:Aparecida,caminhante;Mártir:morte,causa;
+      Padroeiro:protetor,cidade;Protestante:Lutero,evangélico;Batista:imersão,igreja;Pentecostal:línguas,igreja;Budista:meditação,monge;Espírita:Kardec,médium;Pagão:batizado,sem;Cristianismo:Jesus,religião;
+      Catolicismo:Roma,religião;Judaísmo:Moisés,religião;Islamismo:Maomé,religião;Budismo:Tibete,religião;Espiritismo:Kardec,reencarnação;Umbanda:caboclo,terreiro;Candomblé:orixás,África;Alcorão:livro,islã;
+      Hinário:canções,livro;Pregação:mensagem,pastor;Confessionário:pecados,cabine;Hóstia:pão,comunhão;Rosário:contas,Maria;Batina:padre,preta;Turbante:cabeça,pano;Burca:mulher,cobertura;
+      Crisma:óleo,confirmação;Eucaristia:hóstia,sacramento;Matrimônio:casal,sacramento;Quermesse:barracas,festa;Andor:procissão,ombros;Romaria:santuário,viagem;Peregrinação:Santiago,caminhada;Novena:dias,reza;
+      Vigília:madrugada,acordado;Retiro:isolamento,espiritual;Testemunho:relato,tribunal;Conversão:mudança,moeda;Dogma:verdade,indiscutível;Doutrina:ensinamento,regras;Teologia:estudo,Deus;Advento:Natal,espera;
+      Quaresma:penitência,carnaval;Ramadã:jejum,islã;Virtude:qualidade,bondade;Misericórdia:compaixão,perdão;Compaixão:piedade,próximo;Avareza:dinheiro,mesquinho;Purgatório:espera,almas;Reencarnação:renascer,vidas;
+      Eternidade:infinito,sempre;Exorcismo:demônio,padre;Reforma:Lutero,obra;Lutero:teses,alemão;Maomé:profeta,montanha;Meca:peregrinação,Arábia;Carma:retorno,destino;Meditação:silêncio,concentração;
+      Orixá:divindade,africano;Oxum:cachoeira,dourado;Ogum:guerreiro,ferro;Xangô:justiça,machado;Atabaque:tambor,terreiro;Búzios:conchas,adivinhar;Oferenda:entrega,flores;Tolerância:respeito,diferenças;
+      Longuinho:pulinhos,achar`,
+    dificil: `
+      Basílica:Aparecida,igreja;Seminário:padres,estudo;Diocese:bispo,território;Diácono:auxiliar,igreja;Abade:mosteiro,chefe;Rabino:judeu,sinagoga;Xeique:árabe,líder;Presbítero:ancião,igreja;
+      Sacristão:sino,igreja;Beato:santo,quase;Presbiteriano:Calvino,igreja;Metodista:Wesley,igreja;Luterano:alemão,igreja;Adventista:sábado,igreja;Hinduísta:Índia,vaca;Umbandista:terreiro,branco;
+      Agnóstico:dúvida,Deus;Herege:fogueira,contrário;Protestantismo:Reforma,religião;Hinduísmo:Índia,religião;Xintoísmo:Japão,religião;Taoismo:China,equilíbrio;Torá:livro,judeus;Catecismo:livro,doutrina;
+      Homilia:padre,discurso;Púlpito:pregador,microfone;Sacrário:hóstias,dourado;Batistério:água,tanque;Cripta:subterrâneo,túmulo;Campanário:sino,torre;Vitral:vidro,colorido;Turíbulo:incenso,corrente;
+      Escapulário:pescoço,cordão;Relíquia:antiga,preciosa;Estola:padre,faixa;Mitra:bispo,chapéu;Quipá:judeu,chapeuzinho;Penitência:castigo,pecado;Unção:óleo,enfermos;Ordenação:padre,cerimônia;
+      Sacramento:sete,batismo;Ladainha:repetição,reza;Credo:creio,espanto;Epifania:magos,revelação;Chanucá:luzes,judeus;Luxúria:desejo,pecado;Soberba:arrogância,orgulho;Limbo:esquecido,entre;
+      Conclave:cardeais,eleição;Encíclica:carta,Papa;Canonização:santo,processo;Beatificação:santo,antes;Inquisição:fogueira,tribunal;Cruzada:cavaleiros,Jerusalém;Calvino:Genebra,reformador;Medina:Arábia,cidade;
+      Caaba:cubo,Meca;Lourdes:França,gruta;Shiva:hindu,destruição;Ganesha:elefante,hindu;Krishna:flauta,azul;Nirvana:Kurt,paz;Mantra:repetição,om;Oxalá:branco,pai;
+      Iansã:ventos,raios;Oxóssi:caçador,mata;Kardec:Allan,espiritismo;Seita:fanatismo,líder;Profano:mundano,oposto;Ecumenismo:união,igrejas;Clausura:isolamento,freiras;Celibato:solteiro,padre;
+      Expedito:urgente,santo` },
+  gerais: { nome: "Conhecimentos gerais",
+    facil: `
+      Energia:força,luz;Eletricidade:choque,tomada;Ímã:geladeira,atrai;Velocidade:rapidez,radar;Temperatura:termômetro,graus;Ferro:metal,passar;Prata:segundo,metal;Diamante:joia,duro;
+      Gasolina:posto,carro;Carvão:churrasco,preto;Ferrugem:oxidação,laranja;Bactéria:micróbio,infecção;Vírus:gripe,computador;Vacina:injeção,imunidade;Dengue:mosquito,febre;Febre:termômetro,quente;
+      Vitamina:fruta,C;Coração:bate,amor;Cérebro:pensar,cabeça;Pulmão:respirar,cigarro;Estômago:digestão,barriga;Pele:órgão,toque;Sangue:vermelho,vampiro;Músculo:força,academia;
+      Esqueleto:ossos,Halloween;Planeta:Terra,órbita;Terra:solo,planeta;Marte:vermelho,planeta;Lua:noite,cheia;Sol:calor,amarelo;Universo:infinito,tudo;Foguete:lançamento,espaço;
+      Vulcão:erupção,lava;Lava:quente,vulcão;Furacão:vento,Katrina;Tornado:vento,funil;Raio:tempestade,choque;Trovão:barulho,Thor;Relâmpago:clarão,McQueen;Neve:branca,boneco;
+      Iceberg:Titanic,gelo;Seca:estiagem,sertão;Enchente:chuva,alagamento;Primavera:flores,estação;Verão:praia,calor;Outono:folhas,estação;Inverno:frio,casaco;Reciclagem:lixo,reaproveitar;
+      Poluição:fumaça,sujeira;Dinossauro:réptil,extinto;Continente:África,terra;Oceano:Atlântico,água;Mapa:tesouro,localização;Globo:esfera,emissora;Capital:Brasília,dinheiro;Bandeira:país,mastro;
+      Presidente:Brasília,chefe;Governador:estado,político;Prefeito:cidade,político;Eleição:urna,candidato;Urna:voto,eletrônica;Imposto:governo,renda;Moeda:troco,metal;Real:dinheiro,verdadeiro;
+      Dólar:americano,dinheiro;Banco:dinheiro,praça;Salário:pagamento,mensal;Aposentadoria:idoso,INSS;Independência:Ipiranga,liberdade;Tiradentes:enforcado,dentista;Cabral:descobridor,1500;Imperador:Pedro,Roma;
+      Princesa:castelo,Isabel;Múmia:faixas,Egito;Castelo:princesa,areia;Cavaleiro:armadura,lança;Armadura:metal,proteção;Pirata:tesouro,papagaio;Guerra:soldado,conflito;Paz:branca,tranquilidade;
+      Zeus:Olimpo,raio;Cupido:flecha,amor;Sereia:cauda,canto;Unicórnio:chifre,mágico;Saci:cachimbo,perna;Lobisomem:lua,monstro;Lenda:história,folclore;Poesia:rima,versos;
+      Dicionário:significado,Aurélio;Biblioteca:livros,silêncio;Museu:arte,exposição;Alfabeto:letras,ABC;Vogal:letra,cinco;Verbo:ação,conjugar;Vírgula:pausa,pontuação;Acento:agudo,circunflexo;
+      Matemática:números,cálculo;Triângulo:três,forma;Quadrado:quatro,lados;Círculo:redondo,forma;Cubo:gelo,dado;Divisão:repartir,conta;Tabuada:multiplicar,decorar;Zero:nada,número;
+      Dúzia:doze,ovos;Calendário:datas,parede;Internet:rede,navegar;Robô:máquina,metálico;Senha:segredo,acesso;Avião:voar,aeroporto;Telefone:ligação,alô;Rádio:música,estação;
+      Roda:redonda,girar`,
+    medio: `
+      Gravidade:queda,Newton;Átomo:minúsculo,partícula;Pressão:sangue,panela;Oxigênio:respirar,ar;Cobre:fio,metal;Alumínio:lata,papel;Petróleo:preto,combustível;Ácido:azedo,corrosivo;
+      Célula:viva,núcleo;Evolução:Darwin,progresso;Anestesia:dormir,cirurgia;Epidemia:surto,contágio;Pandemia:máscara,Covid;Diabetes:açúcar,insulina;Proteína:carne,músculo;Fígado:órgão,álcool;
+      Rim:urina,pedra;Intestino:grosso,digestão;Veia:sangue,agulha;Vênus:amor,planeta;Júpiter:gigante,planeta;Saturno:anéis,planeta;Plutão:anão,cachorro;Cometa:cauda,Halley;
+      Meteoro:cadente,queda;Satélite:órbita,antena;Eclipse:sombra,Lua;Telescópio:estrelas,lente;Microscópio:laboratório,lente;Astronomia:estrelas,ciência;Astrologia:signos,mapa;Horóscopo:signo,previsão;
+      Terremoto:tremor,Richter;Tsunami:onda,Japão;Geada:frio,plantação;Neblina:névoa,visibilidade;Maré:lua,mar;Clima:tempo,tropical;Desmatamento:motosserra,floresta;Ecologia:natureza,ambiente;
+      Extinção:dinossauro,sumiço;Bússola:norte,agulha;Fronteira:divisa,países;Passaporte:viagem,documento;Democracia:povo,voto;Deputado:Câmara,político;Senador:Brasília,político;Ministro:governo,Supremo;
+      Constituição:lei,1988;Inflação:preços,aumento;Euro:moeda,Alemanha;Escravidão:correntes,abolição;Colombo:América,navegador;Império:Roma,coroa;Cleópatra:Egito,rainha;Gladiador:arena,Coliseu;
+      Samurai:espada,Japão;Viking:capacete,nórdico;Mitologia:deuses,grega;Hércules:força,herói;Medusa:cobras,pedra;Labirinto:perdido,saída;Curupira:pés,floresta;Iara:sereia,rio;
+      Folclore:lendas,agosto;Einstein:língua,relatividade;Newton:maçã,física;Picasso:pintor,cubismo;Romance:amor,livro;Libras:sinais,surdo;Porcentagem:desconto,cem;Século:cem,anos;
+      Década:dez,anos`,
+    dificil: `
+      Molécula:átomos,química;Elétron:negativo,partícula;Próton:positivo,partícula;Nêutron:núcleo,partícula;Magnetismo:ímã,atração;Inércia:parado,física;Atrito:fricção,contato;Densidade:massa,volume;
+      Hidrogênio:água,bomba;Carbono:grafite,elemento;Nitrogênio:gás,líquido;Hélio:balão,voz;Ozônio:camada,buraco;Mercúrio:termômetro,planeta;Chumbo:pesado,metal;Combustão:queima,motor;
+      Fotossíntese:planta,luz;Clorofila:verde,folha;Núcleo:centro,átomo;Gene:herança,hereditário;Cromossomo:genética,célula;Fungo:cogumelo,mofo;Antibiótico:remédio,infecção;Penicilina:Fleming,remédio;
+      Colesterol:gordura,artéria;Artéria:sangue,entupida;Crânio:cabeça,osso;Fêmur:perna,osso;Neurônio:cérebro,conexão;Hormônio:glândula,adolescência;Urano:gelado,planeta;Netuno:tridente,planeta;
+      Galáxia:estrelas,Andrômeda;Asteroide:pedra,espaço;Órbita:volta,espaço;Zodíaco:doze,signos;Orvalho:manhã,gotas;Geleira:gelo,polo;Biodiversidade:espécies,variedade;Fóssil:osso,antigo;
+      Mamute:peludo,elefante;Península:Itália,quase;Arquipélago:ilhas,Noronha;Equador:linha,país;Trópico:Capricórnio,linha;Latitude:coordenada,horizontal;Longitude:coordenada,meridiano;Atlas:mapas,livro;
+      Embaixada:visto,diplomacia;Ditadura:militar,opressão;Monarquia:rei,governo;República:proclamação,governo;Juros:dívida,cartão;Censo:IBGE,contagem;Abolição:Isabel,1888;Quilombo:Zumbi,refúgio;
+      Bandeirante:explorador,paulista;Caravela:navio,português;Colônia:perfume,Portugal;Getúlio:Vargas,presidente;Napoleão:francês,imperador;Esfinge:enigma,Egito;Guilhotina:cabeça,França;Revolução:francesa,mudança;
+      Renascimento:arte,Michelangelo;Minotauro:touro,labirinto;Poseidon:mar,tridente;Afrodite:amor,deusa;Boitatá:cobra,fogo;Filosofia:pensar,Sócrates;Sócrates:filósofo,Corinthians;Platão:filósofo,caverna;
+      Aristóteles:filósofo,grego;Darwin:evolução,macaco;Galileu:telescópio,Terra;Shakespeare:Romeu,Hamlet;Camões:Lusíadas,poeta;Literatura:livros,arte;Biografia:vida,livro;Enciclopédia:Barsa,conhecimento;
+      Consoante:letra,vogal;Adjetivo:qualidade,gramática;Substantivo:nome,gramática;Braille:cego,tato;Geometria:formas,ângulos;Fração:pedaço,dividir;Milênio:mil,anos;Bissexto:fevereiro,quatro;
+      Algoritmo:programação,sequência;Imprensa:jornal,Gutenberg;Pólvora:explosão,China` },
+  futebol: { nome: "Futebol",
+    facil: `
+      Gol:rede,comemoração;Pênalti:marca,cobrança;Escanteio:canto,bandeira;Lateral:mãos,linha;Goleiro:luvas,defesa;Zagueiro:defensor,área;Atacante:gols,ofensivo;Artilheiro:goleador,campeonato;
+      Capitão:braçadeira,líder;Reserva:banco,suplente;Técnico:treinador,prancheta;Juiz:apito,cartão;Bandeirinha:impedimento,auxiliar;Gandula:bola,beirada;Craque:talento,bola;Falta:infração,apito;
+      Barreira:falta,muro;Cartão:amarelo,vermelho;Expulsão:vermelho,chuveiro;Trave:poste,madeira;Rede:gol,pesca;Gramado:verde,campo;Campo:grama,retangular;Estádio:arena,torcida;
+      Arquibancada:degraus,torcida;Vestiário:trocar,intervalo;Placar:resultado,números;Ingresso:bilhete,entrada;Torcida:gritos,arquibancada;Torcedor:fanático,time;Vaia:desaprovação,torcida;Hino:clube,cantar;
+      Mascote:bicho,símbolo;Escudo:clube,peito;Uniforme:camisa,time;Camisa:número,vestir;Calção:curto,roupa;Meião:canela,comprido;Chuteira:travas,calçado;Luva:goleiro,mão;
+      Apito:juiz,sopro;Bola:redonda,chute;Drible:finta,passar;Caneta:pernas,escrever;Chapéu:cobrir,cabeça;Bicicleta:Leônidas,pedal;Carrinho:deslizar,desarme;Embaixadinha:equilibrar,pés;
+      Chute:pé,força;Passe:companheiro,toque;Cruzamento:área,rua;Defesa:zaga,goleiro;Ataque:frente,ofensiva;Frango:goleiro,falha;Goleada:muitos,placar;Empate:igual,placar;
+      Virada:reação,resultado;Vitória:ganhar,três;Derrota:perder,tristeza;Intervalo:quinze,pausa;Substituição:troca,placa;Treino:preparação,coletivo;Campeonato:torneio,pontos;Copa:mundo,quatro;
+      Clássico:rival,jogo;Final:taça,último;Líder:primeiro,tabela;Vice:segundo,quase;Campeão:taça,primeiro;Taça:levantar,troféu;Troféu:prêmio,estante;Mundial:planeta,clubes;
+      Seleção:amarelinha,Brasil;VAR:vídeo,revisão;Narrador:voz,televisão;Figurinha:álbum,colar;Pelada:amigos,informal;Maracanã:Rio,estádio;Pelé:rei,Santos;Garrincha:pernas,Botafogo;
+      Zico:Flamengo,galinho;Romário:baixinho,1994;Ronaldo:fenômeno,2002;Ronaldinho:bruxo,sorriso;Neymar:Santos,cabelo;Kaká:Milan,evangélico;Felipão:bigode,treinador;Tite:treinador,gaúcho;
+      Marta:rainha,feminino;Messi:argentino,canhoto;Maradona:argentino,Napoli;Mbappé:francês,veloz;Flamengo:Gávea,urubu;Fluminense:tricolor,Laranjeiras;Vasco:cruz,português;Botafogo:estrela,alvinegro;
+      Corinthians:timão,Fiel;Palmeiras:verde,porco;Santos:peixe,Pelé;Grêmio:gaúcho,tricolor;Cruzeiro:raposa,mineiro;Bahia:tricolor,Salvador;Barcelona:catalão,Messi`,
+    medio: `
+      Impedimento:bandeirinha,linha;Centroavante:nove,área;Ponta:velocidade,extremo;Massagista:músculos,maca;Presidente:clube,cartola;Árbitro:apito,regras;Camarote:VIP,estádio;Catraca:entrada,girar;
+      Cabeceio:testa,aéreo;Pedalada:Robinho,drible;Peixinho:mergulho,cabeça;Assistência:passe,gol;Lançamento:longo,foguete;Tabela:parceria,classificação;Toque:leve,passe;Prorrogação:extra,trinta;
+      Escalação:onze,lista;Aquecimento:antes,corrida;Lesão:joelho,machucado;Câimbra:perna,dor;Contratação:reforço,assinatura;Transferência:venda,clube;Empréstimo:temporário,banco;Reforço:contratação,novo;
+      Torneio:competição,mata;Decisão:final,título;Semifinal:quatro,antes;Rebaixamento:segundona,queda;Pentacampeão:cinco,Brasil;Título:conquista,campeão;Libertadores:América,continental;Brasileirão:nacional,série;
+      Amarelinha:Brasil,calçada;FIFA:entidade,videogame;Repórter:microfone,campo;Bolão:apostas,palpite;Racha:amigos,pelada;Futsal:quadra,salão;Totó:mesa,bonecos;Rivaldo:canhoto,2002;
+      Cafu:capitão,lateral;Bebeto:berço,1994;Taffarel:goleiro,1994;Marcos:goleiro,Palmeiras;Rogério:goleiro,artilheiro;Adriano:imperador,Flamengo;Robinho:pedaladas,Santos;Zagallo:treze,treinador;
+      Vini:Madrid,dança;Internacional:colorado,gaúcho;Atlético:galo,mineiro;Sport:leão,Recife;Ceará:vozão,alvinegro;Fortaleza:leão,Pici;Chelsea:Londres,azul;Liverpool:Beatles,vermelho`,
+    dificil: `
+      Volante:marcador,carro;Líbero:defesa,sobra;Ala:lado,corredor;Meia:criação,pé;Titular:onze,começa;Auxiliar:ajudante,assistente;Preparador:físico,treino;Olheiro:talentos,observador;
+      Empresário:contrato,negócios;Cartola:dirigente,chapéu;Perneta:ruim,desajeitado;Veterano:experiente,idade;Revelação:jovem,promessa;Advertência:amarelo,aviso;Simulação:fingir,queda;Travessão:horizontal,gol;
+      Arena:estádio,moderna;Túnel:entrada,jogadores;Alambrado:cerca,torcida;Refletor:luz,noite;Cambista:ingresso,ilegal;Bilheteria:ingressos,guichê;Bandeirão:torcida,pano;Caneleira:proteção,perna;
+      Braçadeira:capitão,braço;Colete:treino,reservas;Finta:drible,enganar;Lençol:chapéu,cama;Voleio:ar,chute;Elástico:Rivellino,drible;Cavadinha:pênalti,sutil;Paradinha:pênalti,Pelé;
+      Trivela:efeito,chute;Bicuda:bico,chute;Domínio:controle,bola;Matada:peito,controle;Desarme:roubar,bola;Marcação:adversário,individual;Contragolpe:rápido,resposta;Retranca:defensiva,fechada;
+      Rebote:sobra,volta;Acréscimos:minutos,final;Esquema:tático,formação;Tática:estratégia,prancheta;Coletivo:treino,ônibus;Concentração:hotel,foco;Contusão:lesão,machucado;Peneira:teste,garotos;
+      Base:juniores,formação;Rescisão:contrato,fim;Eliminatórias:vaga,Copa;Amistoso:treino,seleção;Oitavas:dezesseis,fase;Quartas:oito,fase;Acesso:subir,divisão;Lanterna:último,luz;
+      Champions:Europa,liga;Eurocopa:Europa,seleções;Recopa:campeões,duelo;Estadual:Carioca,regional;Canarinho:seleção,amarelo;Hexa:seis,sonho;CBF:confederação,Brasil;Comentarista:opinião,televisão;
+      Várzea:amador,bairro;Society:sintético,sete;Mineirão:Belo,estádio;Morumbi:tricolor,estádio;Pacaembu:Paulo,estádio;Wembley:Londres,estádio;Bombonera:Boca,estádio;Dida:goleiro,Milan;
+      Dunga:capitão,anão;Tostão:mineiro,1970;Rivellino:bigode,elástico;Jairzinho:furacão,1970;Gérson:canhotinha,1970;Falcão:Roma,futsal;Careca:Napoli,cabelo;Edmundo:animal,Vasco;
+      Telê:treinador,1982;Cristiane:feminino,atacante;Formiga:feminino,inseto;Endrick:Palmeiras,jovem;Zidane:careca,francês;Beckham:inglês,falta;Cruyff:holandês,laranja;Platini:francês,dirigente;
+      Beckenbauer:alemão,kaiser;Buffon:goleiro,italiano;Iniesta:espanhol,2010;Modric:croata,Madrid;Haaland:norueguês,artilheiro;Lewandowski:polonês,atacante;Suárez:mordida,uruguaio;Náutico:timbu,Recife;
+      Coritiba:coxa,Paraná;Goiás:esmeraldino,periquito;Chapecoense:avião,catarinense;Guarani:Campinas,bugre;Portuguesa:lusa,Canindé;Bragantino:touro,interior;Milan:italiano,rossonero;Juventus:italiano,zebra;
+      Arsenal:Londres,canhão;Bayern:Munique,alemão;Ajax:holandês,Amsterdã;Benfica:Lisboa,águia;Porto:dragão,português` },
+  animais: { nome: "Animais",
+    facil: `
+      Elefante:tromba,enorme;Girafa:pescoço,manchas;Tigre:listras,felino;Leopardo:manchas,felino;Onça:pintada,Pantanal;Macaco:banana,galho;Gorila:peito,forte;Zebra:listras,preto;
+      Rinoceronte:chifre,pesado;Hipopótamo:água,boca;Camelo:corcovas,deserto;Canguru:bolsa,pulo;Coala:eucalipto,Austrália;Urso:mel,hibernar;Panda:bambu,China;Lobo:uivo,matilha;
+      Raposa:esperta,ruiva;Tatu:casco,buraco;Capivara:roedor,rio;Preguiça:lenta,galho;Gambá:fedor,noturno;Esquilo:nozes,cauda;Morcego:noite,sangue;Rato:queijo,esgoto;
+      Hamster:roda,gaiola;Coelho:Páscoa,cenoura;Cachorro:latido,amigo;Gato:miado,bigode;Cavalo:galope,sela;Pônei:pequeno,cavalo;Burro:orelhas,teimoso;Vaca:leite,mugido;
+      Boi:chifre,carne;Touro:tourada,bravo;Bezerro:filhote,mama;Cabra:leite,montanha;Bode:barba,chifre;Ovelha:lã,rebanho;Porco:lama,bacon;Galinha:ovo,granja;
+      Galo:crista,madrugada;Pinto:amarelo,filhote;Peru:Natal,ceia;Pato:lagoa,quá;Ganso:pescoço,grasna;Cisne:elegante,lago;Pombo:praça,correio;Papagaio:falar,verde;
+      Arara:colorida,azul;Tucano:bico,colorido;Coruja:noite,sabedoria;Águia:careca,visão;Urubu:carniça,preto;Avestruz:cabeça,corre;Pavão:cauda,colorido;Flamingo:rosa,perna;
+      Gaivota:praia,ave;Pinguim:gelo,desajeitado;Jacaré:couro,lagoa;Crocodilo:lágrimas,Nilo;Cobra:veneno,rasteja;Lagartixa:parede,rabo;Camaleão:cor,disfarce;Tartaruga:casco,lenta;
+      Sapo:príncipe,brejo;Tubarão:dentes,barbatana;Golfinho:Flipper,inteligente;Baleia:gigante,esguicho;Foca:bigode,palmas;Polvo:tentáculos,oito;Lula:tentáculos,presidente;Piranha:dentes,rio;
+      Sardinha:lata,cardume;Caranguejo:mangue,lado;Lagosta:caro,crustáceo;Camarão:rosa,cabeça;Caracol:espiral,casa;Minhoca:terra,isca;Borboleta:asas,casulo;Lagarta:folha,transformação;
+      Abelha:mel,ferrão;Formiga:açúcar,fila;Cupim:madeira,destruidor;Barata:chinelo,nojo;Mosca:sopa,zumbido;Mosquito:picada,dengue;Joaninha:bolinhas,vermelha;Grilo:canto,noite;
+      Pulga:cachorro,salto;Piolho:cabelo,lêndea;Aranha:teia,oito;Escorpião:ferrão,signo;Poodle:cacheado,madame`,
+    medio: `
+      Guepardo:veloz,felino;Pantera:negra,felino;Puma:tênis,felino;Hiena:risada,carniça;Chimpanzé:inteligente,primata;Orangotango:ruivo,primata;Búfalo:mozarela,chifres;Antílope:chifres,veloz;
+      Dromedário:corcova,deserto;Lhama:cuspe,Peru;Alce:galhada,Canadá;Rena:trenó,Noel;Veado:galhada,floresta;Tamanduá:formigas,língua;Paca:roedor,mata;Lontra:rio,brincalhona;
+      Suricato:vigia,Timão;Ouriço:espinhos,enrola;Ratazana:esgoto,enorme;Camundongo:laboratório,pequeno;Égua:potro,fêmea;Potro:filhote,cavalo;Mula:teimosa,cruzamento;Jumento:nordeste,carga;
+      Carneiro:lã,chifre;Leitão:filhote,assado;Javali:selvagem,presas;Codorna:ovinhos,pequena;Pardal:rua,passarinho;Canário:amarelo,canto;Periquito:verde,gaiola;Maritaca:barulhenta,verde;
+      Sabiá:palmeiras,canto;Andorinha:verão,migração;Falcão:veloz,rapina;Gavião:rapina,Corinthians;Corvo:preto,agouro;Ema:pampa,corre;Garça:branca,pescoço;Jiboia:aperta,cobra;
+      Sucuri:gigante,rio;Cascavel:chocalho,veneno;Naja:capelo,flauta;Lagarto:réptil,sol;Calango:sertão,lagarto;Iguana:verde,réptil;Perereca:gruda,pula;Rã:lagoa,coxa;
+      Boto:encantado,Amazônia;Orca:assassina,Willy;Arraia:ferrão,achatada;Tilápia:açude,filé;Bagre:bigode,peixe;Salmão:rosa,sushi;Atum:lata,peixe;Bacalhau:Noruega,Páscoa;
+      Siri:praia,pinça;Ostra:pérola,concha;Lesma:gosma,lenta;Sanguessuga:vampira,chupa;Zangão:colmeia,macho;Vespa:ferroada,moto;Marimbondo:ferroada,caixa;Pernilongo:zumbido,noite;
+      Muriçoca:picada,zumbido;Besouro:casca,inseto;Cigarra:canto,verão;Gafanhoto:plantação,pula;Carrapato:gruda,boi;Centopeia:pernas,cem;Labrador:dócil,guia;Rottweiler:bravo,guarda;
+      Dálmata:manchas,101;Pitbull:mandíbula,forte`,
+    dificil: `
+      Jaguatirica:felino,pequeno;Lince:felino,visão;Babuíno:primata,colorido;Bugio:barulho,macaco;Sagui:pequeno,macaco;Lêmure:Madagascar,cauda;Bisão:peludo,americano;Gnu:migração,savana;
+      Gazela:ágil,savana;Alpaca:lã,Andes;Cervo:galhada,Pantanal;Vombate:Austrália,toca;Ornitorrinco:bico,ovo;Equidna:espinhos,Austrália;Coiote:uivo,deserto;Chacal:carniça,canino;
+      Dingo:Austrália,canino;Anta:burra,floresta;Cutia:roedor,sementes;Preá:roedor,sertão;Quati:focinho,bando;Guaxinim:máscara,lixo;Cangambá:fedor,listra;Saruê:gambá,noturno;
+      Castor:represa,dentes;Marmota:toca,hibernar;Ariranha:rio,Pantanal;Texugo:toca,listras;Furão:comprido,pet;Doninha:comprida,pequena;Mangusto:cobra,caçador;Toupeira:cega,túnel;
+      Chinchila:macia,roedor;Lebre:tartaruga,veloz;Cabrito:filhote,pula;Marreco:lagoa,pequeno;Rolinha:pequena,pomba;Calopsita:topete,bochecha;Curió:canto,gaiola;Pintassilgo:canto,amarelo;
+      Condor:Andes,asas;Carcará:sertão,rapina;Gralha:azul,pinhão;Seriema:cerrado,canto;Tuiuiú:Pantanal,ave;Pelicano:bico,papo;Albatroz:asas,oceano;Jararaca:veneno,sogra;
+      Píton:enorme,serpente;Víbora:veneno,serpente;Teiú:lagarto,ovos;Jabuti:casco,terra;Cágado:casco,água;Girino:filhote,sapo;Salamandra:anfíbio,cauda;Morsa:presas,gelo;
+      Enguia:elétrica,comprida;Moreia:toca,mordida;Tambaqui:Amazônia,peixe;Pirarucu:gigante,Amazônia;Dourado:rio,peixe;Traíra:traidora,peixe;Lambari:pequeno,isca;Robalo:mar,peixe;
+      Baiacu:incha,veneno;Mexilhão:concha,pedra;Marisco:concha,praia;Caramujo:concha,lento;Mariposa:luz,noite;Saúva:cortadeira,formigueiro;Borrachudo:picada,cachoeira;Escaravelho:Egito,besouro;
+      Libélula:helicóptero,lagoa;Percevejo:cama,fedor;Traça:roupa,buraco;Tarântula:peluda,aranha;Lacraia:pernas,peçonhenta;Buldogue:enrugado,baixinho;Pinscher:nervoso,pequeno;Siamês:gato,olhos;
+      Persa:gato,peludo` },
+  comidas: { nome: "Comidas e bebidas",
+    facil: `
+      Feijoada:porco,sábado;Brigadeiro:festa,granulado;Beijinho:coco,festa;Coxinha:frango,salgado;Acarajé:dendê,baiana;Tapioca:goma,recheio;Pamonha:milho,palha;Canjica:milho,junina;
+      Cuscuz:milho,nordeste;Farofa:farinha,churrasco;Farinha:mandioca,pó;Paçoca:amendoim,junina;Churrasco:brasa,domingo;Picanha:gordura,corte;Linguiça:churrasco,toscana;Salsicha:enlatada,lata;
+      Bacon:defumado,porco;Presunto:fatias,misto;Mortadela:sanduíche,Mercadão;Bife:frigideira,acebolado;Hambúrguer:pão,carne;Lasanha:camadas,massa;Macarrão:espaguete,molho;Pizza:fatia,mussarela;
+      Esfirra:árabe,aberta;Pastel:feira,fritura;Empada:palmito,massinha;Panqueca:enrolada,massa;Omelete:ovos,frigideira;Ovo:casca,gema;Sushi:japonês,alga;Sopa:colher,quente;
+      Salada:alface,dieta;Maionese:batata,ovo;Purê:amassada,batata;Arroz:feijão,branco;Feijão:arroz,caroço;Milho:espiga,pipoca;Pipoca:cinema,estoura;Amendoim:casca,bar;
+      Pão:padaria,francês;Torrada:crocante,manteiga;Sanduíche:lanche,recheio;Biscoito:polvilho,pacote;Bolacha:recheada,pacote;Bolo:aniversário,vela;Torta:fatia,confeitaria;Panetone:Natal,frutas;
+      Sonho:padaria,creme;Churros:canela,Espanha;Pudim:calda,furinhos;Gelatina:treme,colorida;Sorvete:casquinha,gelado;Picolé:palito,gelado;Chocolate:cacau,Páscoa;Bombom:caixa,recheio;
+      Cocada:coco,tabuleiro;Rapadura:cana,dura;Goiabada:Romeu,cascão;Pirulito:palito,chupar;Chiclete:mascar,bola;Bala:papel,chupar;Mingau:colher,bebê;Leite:vaca,branco;
+      Queijo:minas,rato;Requeijão:copo,cremoso;Manteiga:pão,derrete;Margarina:pão,vegetal;Iogurte:pote,morango;Ketchup:vermelho,batata;Mostarda:amarela,molho;Molho:tomate,macarrão;
+      Azeite:oliva,salada;Óleo:fritar,soja;Sal:mar,tempero;Açúcar:doce,café;Pimenta:arde,vermelha;Canela:perna,pau;Alho:vampiro,dente;Cebola:chorar,camadas;
+      Tomate:vermelho,molho;Alface:folha,salada;Couve:feijoada,folha;Cenoura:coelho,laranja;Beterraba:roxa,raiz;Batata:frita,purê;Mandioca:raiz,aipim;Abóbora:Halloween,laranja;
+      Quiabo:baba,verde;Pepino:picles,verde;Pimentão:recheado,colorido;Azeitona:caroço,pizza;Banana:macaco,amarela;Maçã:Eva,vermelha;Pera:fruta,verde;Uva:cacho,vinho;
+      Morango:vermelho,sementinhas;Laranja:suco,cor;Limão:azedo,caipirinha;Abacaxi:coroa,problema;Manga:camisa,fiapo;Mamão:papaia,sementes;Melancia:verde,vermelha;Melão:amarelo,Mossoró;
+      Goiaba:bicho,vermelha;Maracujá:calmante,azedo;Caju:castanha,nordeste;Acerola:vitamina,vermelha;Jabuticaba:tronco,preta;Jaca:grudenta,enorme;Abacate:caroço,verde;Coco:água,praia;
+      Cereja:bolo,vermelha;Açaí:roxo,tigela;Guaraná:refrigerante,Amazônia;Café:acordar,preto;Chá:xícara,camomila;Suco:fruta,copo;Limonada:refresco,azeda;Refrigerante:gás,garrafa;
+      Cerveja:gelada,bar;Vinho:uva,taça;Caipirinha:limão,brasileira;Água:sede,transparente`,
+    medio: `
+      Moqueca:peixe,panela;Beiju:mandioca,goma;Curau:milho,creme;Polenta:fubá,italiana;Angu:fubá,mineiro;Pirão:caldo,peixe;Vatapá:camarão,baiano;Buchada:bode,estômago;
+      Mocotó:pata,caldo;Escondidinho:purê,carne;Costela:osso,barbecue;Torresmo:porco,crocante;Salame:fatias,embutido;Filé:nobre,corte;Almôndega:bolinha,carne;Estrogonofe:champignon,creme;
+      Espaguete:fios,massa;Nhoque:batata,29;Quibe:árabe,trigo;Empadão:torta,frango;Croquete:salgado,carne;Bolinho:frito,chuva;Crepe:francês,recheio;Taco:México,apimentado;
+      Canja:galinha,doente;Caldo:quente,feijão;Ervilha:verde,lata;Grão:bico,café;Soja:óleo,vegetariano;Castanha:caju,Natal;Noz:casca,Natal;Croissant:França,folhado;
+      Rabanada:Natal,canela;Donut:rosquinha,Homer;Quindim:amarelo,coco;Mousse:maracujá,aerada;Pavê:camadas,piada;Trufa:chocolate,recheio;Suspiro:clara,merengue;Geleia:pão,fruta;
+      Jujuba:açucarada,colorida;Caramelo:açúcar,mastigar;Granola:cereal,saudável;Aveia:mingau,cereal;Mussarela:pizza,queijo;Parmesão:ralado,queijo;Catupiry:pizza,cremoso;Coalho:espeto,praia;
+      Vinagre:azedo,salada;Cravo:especiaria,flor;Orégano:pizza,erva;Coentro:polêmico,erva;Salsinha:erva,tempero;Cebolinha:Mônica,verde;Gengibre:raiz,quentão;Baunilha:essência,sorvete;
+      Agrião:folha,xarope;Repolho:roxo,cabeça;Espinafre:Popeye,folha;Brócolis:arvorezinha,verde;Inhame:raiz,dengue;Abobrinha:verde,bobagem;Chuchu:insosso,verde;Berinjela:roxa,legume;
+      Palmito:palmeira,empada;Cogumelo:Mário,champignon;Tangerina:gomos,casca;Mexerica:cheiro,gomos;Cajá:amarelo,suco;Umbu:sertão,azedo;Graviola:branca,espinhos;Pitanga:gomos,vermelha;
+      Carambola:estrela,amarela;Kiwi:peludo,verde;Pêssego:aveludado,calda;Ameixa:seca,intestino;Figo:Natal,roxo;Caqui:laranja,amarra;Cacau:chocolate,Ilhéus;Cappuccino:espuma,canela;
+      Chimarrão:cuia,gaúcho;Champanhe:estourar,réveillon;Cachaça:cana,pinga;Quentão:junina,gengibre;Vodca:Rússia,bebida`,
+    dificil: `
+      Cajuzinho:amendoim,festa;Abará:folha,baiana;Mungunzá:milho,nordeste;Caruru:quiabo,baiano;Bobó:mandioca,camarão;Tacacá:tucupi,Pará;Maniçoba:folha,Pará;Sarapatel:miúdos,sangue;
+      Rabada:boi,agrião;Dobradinha:bucho,feijão;Barreado:Paraná,carne;Galinhada:arroz,Goiás;Maminha:corte,boi;Alcatra:corte,boi;Cupim:boi,corcova;Ravióli:recheio,massa;
+      Capelete:chapeuzinho,sopa;Calzone:fechada,pizza;Risole:salgado,frito;Sashimi:cru,japonês;Temaki:cone,japonês;Yakisoba:chinês,macarrão;Rolinho:primavera,chinês;Paella:Espanha,frutos;
+      Burrito:México,enrolado;Guacamole:abacate,México;Risoto:italiano,cremoso;Avelã:Nutella,castanha;Pistache:verde,castanha;Amêndoa:olhos,castanha;Bisnaguinha:lanche,macio;Baguete:França,comprido;
+      Broa:fubá,pão;Rosca:trançada,doce;Waffle:quadradinhos,mel;Sundae:calda,gelado;Melado:cana,grosso;Marmelada:doce,trapaça;Marshmallow:fogueira,macio;Ricota:branca,light;
+      Coalhada:azeda,leite;Nata:creme,leite;Chantili:creme,morango;Dendê:Bahia,óleo;Manjericão:pesto,erva;Alecrim:dourado,erva;Louro:folha,papagaio;Colorau:vermelho,pó;
+      Cominho:tempero,feijão;Açafrão:amarelo,Goiás;Rúcula:amarga,folha;Rabanete:raiz,vermelho;Nabo:raiz,branco;Cará:raiz,branco;Maxixe:nordeste,dança;Jiló:amargo,verde;
+      Siriguela:nordeste,vermelha;Pinha:gomos,sementes;Jambo:rosa,moreno;Jenipapo:tinta,licor;Tamarindo:azedo,vagem;Framboesa:vermelha,frutinha;Amora:roxa,silvestre;Romã:sementes,réveillon;
+      Lichia:casquinha,branca;Cupuaçu:Amazônia,creme;Tereré:gelado,Paraguai;Chope:bar,espuma;Batida:coco,acidente;Licor:doce,cálice;Uísque:Escócia,gelo;Tequila:México,limão;
+      Rum:pirata,Cuba` },
+  filmes: { nome: "Filmes e TV",
+    facil: `
+      Cinema:pipoca,telona;Novela:capítulo,Globo;Série:temporada,episódio;Filme:cinema,assistir;Desenho:animado,criança;Comédia:risada,gênero;Terror:medo,gênero;Ator:papel,atuar;
+      Atriz:papel,Oscar;Diretor:comanda,escola;Vilão:malvado,novela;Mocinha:novela,boazinha;Herói:salvar,capa;Elenco:atores,time;Cena:gravação,crime;Maquiagem:rosto,batom;
+      Câmera:filmar,foto;Trailer:prévia,cinema;Legenda:texto,tradução;Ingresso:entrada,bilhete;Poltrona:sentar,cinema;Telão:enorme,projeção;Oscar:estatueta,prêmio;Fã:ídolo,grito;
+      Autógrafo:assinatura,famoso;Entrevista:perguntas,emprego;Plateia:aplausos,público;Apresentador:microfone,programa;Telejornal:notícias,Bonner;Propaganda:anúncio,venda;Canal:televisão,Panamá;Controle:remoto,botões;
+      Netflix:assinatura,maratona;Globo:emissora,planeta;Episódio:série,parte;Paredão:eliminação,BBB;Titanic:navio,iceberg;Avatar:azul,Pandora;Tubarão:mar,suspense;Rocky:boxe,escadaria;
+      Drácula:vampiro,capa;Frankenstein:monstro,parafusos;Zumbi:morto,cérebro;Vampiro:sangue,alho;Fantasma:lençol,assombração;Múmia:faixas,Egito;Chucky:boneco,assassino;Annabelle:boneca,terror;
+      Godzilla:Japão,monstro;Batman:morcego,Gotham;Superman:capa,Krypton;Robin:parceiro,Hood;Coringa:palhaço,Gotham;Hulk:verde,raiva;Thor:martelo,trovão;Flash:velocidade,raio;
+      Vingadores:heróis,equipe;Shrek:ogro,pântano;Fiona:princesa,ogra;Frozen:gelo,irmãs;Elsa:gelo,rainha;Olaf:neve,cenoura;Moana:oceano,ilha;Rapunzel:tranças,torre;
+      Cinderela:sapatinho,abóbora;Aladdin:lâmpada,tapete;Gênio:desejos,lâmpada;Simba:leão,rei;Timão:suricato,Pumba;Pumba:javali,Timão;Bambi:veadinho,floresta;Dumbo:elefante,orelhas;
+      Pinóquio:mentira,nariz;Nemo:peixe,procurando;Dory:esquecida,azul;Woody:cowboy,brinquedo;Buzz:infinito,astronauta;Carros:corrida,McQueen;Minions:amarelos,banana;Mickey:rato,Disney;
+      Minnie:laço,Disney;Pateta:Disney,atrapalhado;Donald:pato,Disney;Popeye:espinafre,marinheiro;Garfield:lasanha,laranja;Snoopy:beagle,casinha;Pernalonga:cenoura,velhinho;Smurfs:azuis,cogumelo;
+      Simpsons:amarelos,Homer;Homer:rosquinha,careca;Bart:skate,Simpsons;Pokémon:Pikachu,capturar;Pikachu:amarelo,elétrico;Naruto:ninja,raposa;Teletubbies:sol,coloridos;Chaves:barril,vila;
+      Chapolin:marreta,vermelho;Quiko:bochechas,marinheiro;Chiquinha:sardas,óculos;Mônica:coelho,dentuça;Cebolinha:planos,fala;Cascão:banho,sujo;Magali:melancia,comilona;Carrossel:escola,Cirilo;
+      Zorro:máscara,espada;Tarzan:selva,cipó;Barbie:boneca,rosa;Didi:trapalhão,Renato;Mussum:samba,trapalhão;Xuxa:rainha,baixinhos;Faustão:domingo,videocassetadas`,
+    medio: `
+      Documentário:real,informativo;Drama:choro,gênero;Suspense:tensão,gênero;Aventura:emoção,gênero;Musical:cantando,Broadway;Dublê:perigo,substituto;Protagonista:principal,herói;Galã:bonito,novela;
+      Figurino:roupas,personagem;Cenário:fundo,palco;Estúdio:gravação,isolado;Estreia:primeira,lançamento;Bilheteria:ingresso,sucesso;Comercial:propaganda,intervalo;Audiência:Ibope,juiz;Antena:sinal,telhado;
+      Temporada:série,verão;Spoiler:estragar,final;Reality:câmeras,confinamento;Matrix:pílula,Neo;Gladiador:arena,Maximus;Rambo:faixa,Stallone;Crepúsculo:vampiro,Bella;Alien:espaço,monstro;
+      Transformers:carros,robôs;Pinguim:vilão,Batman;Thanos:joias,estalo;Wolverine:garras,mutante;Deadpool:mercenário,vermelho;Aquaman:oceano,tridente;Groot:árvore,galáxia;Burro:falante,Shrek;
+      Mulan:China,guerreira;Ariel:sereia,sabão;Mufasa:leão,pai;Scar:leão,vilão;Ratatouille:rato,cozinheiro;Encanto:Colômbia,Mirabel;Zootopia:animais,coelha;Madagascar:zoológico,pinguins;
+      Pluto:cachorro,Disney;Frajola:gato,passarinho;Flintstones:pedra,Fred;Goku:Kamehameha,saiyajin;Barney:dinossauro,roxo;Emília:boneca,sítio;Cuca:jacaré,sítio;Friends:sofá,amigos;
+      Vikings:Ragnar,machado;Sherlock:lupa,Watson;Hermione:bruxa,inteligente;Yoda:verde,mestre;Chaplin:bengala,mudo;Angélica:táxi,Huck;Eliana:dedinhos,domingo;Gugu:banheira,domingo;
+      Ratinho:bigode,SBT;Hebe:selinho,sofá;Chacrinha:buzina,bacalhau;Carminha:Nina,lixão;Nazaré:tesoura,escada;Pantanal:Juma,onça`,
+    dificil: `
+      Faroeste:cowboy,duelo;Ficção:científica,imaginação;Curta:pequeno,filme;Produtor:dinheiro,filme;Roteirista:escreve,história;Figurante:fundo,cena;Coadjuvante:secundário,elenco;Roteiro:texto,viagem;
+      Claquete:ação,gravando;Holofote:luz,palco;Dublagem:voz,tradução;Cannes:festival,França;Paparazzi:fotógrafo,famosos;Auditório:plateia,programa;Streaming:Netflix,assinatura;Minissérie:curta,capítulos;
+      Remake:refilmagem,versão;Psicose:chuveiro,Hitchcock;Ghost:fantasma,argila;Predador:selva,caçador;Robocop:policial,máquina;Terminator:exterminador,robô;Loki:irmão,trapaça;Magneto:metal,mutante;
+      Venom:língua,simbionte;Jasmine:princesa,tigre;Gru:malvado,careca;Patolino:cuspe,preto;Taz:redemoinho,Tasmânia;Jetsons:futuro,família;Gasparzinho:fantasminha,camarada;Cirilo:Carrossel,apaixonado;
+      Lost:ilha,avião;Gandalf:mago,cajado;Gollum:anel,precioso;Hobbit:anel,baixinho;Dumbledore:Hogwarts,barba;Voldemort:nariz,Potter;Jedi:sabre,força;Chewbacca:peludo,Solo;
+      Mazzaropi:Jeca,caipira;Dedé:trapalhão,careca;Zacarias:peruca,trapalhão;Datena:Brasil,urgente;Bonner:jornal,noite;Marinete:diarista,Cláudia;Odete:maionese,Roitman;Sinhozinho:Malta,pulseira;
+      Juma:onça,Pantanal;Tieta:agreste,cabra;Bacurau:sertão,pássaro` },
+  musica: { nome: "Música e gospel",
+    facil: `
+      Violão:cordas,madeira;Guitarra:elétrica,rock;Bateria:baquetas,celular;Piano:teclas,cauda;Teclado:instrumento,computador;Sanfona:forró,Gonzaga;Violino:arco,cordas;Harpa:anjo,cordas;
+      Flauta:sopro,doce;Gaita:boca,sopro;Pandeiro:samba,platinelas;Tambor:batuque,couro;Triângulo:forró,metal;Chocalho:sacudir,bebê;Berimbau:capoeira,arame;Prato:bateria,comida;
+      Corda:violão,pular;Nota:dó,prova;Ritmo:batida,dança;Letra:canção,alfabeto;Refrão:repete,chiclete;Rima:versos,poeta;Solo:sozinho,guitarra;Dueto:dois,cantar;
+      Trio:três,elétrico;Banda:grupo,rock;Orquestra:maestro,sinfonia;Maestro:regência,batuta;Cantor:voz,microfone;Baterista:baquetas,banda;Microfone:voz,karaokê;Fone:ouvido,cabo;
+      Caixa:som,papelão;Disco:redondo,vinil;Fita:cassete,presente;Rádio:sintonia,estação;Spotify:streaming,verde;Karaokê:cantar,Japão;Videoclipe:gravação,MTV;Álbum:faixas,figurinhas;
+      Show:palco,ingresso;Festival:palcos,vários;Palco:teatro,luzes;Aplauso:palmas,plateia;Assobio:lábios,chamar;Serenata:janela,romântica;Samba:carnaval,Rio;Pagode:mesa,Raça;
+      Forró:nordeste,sanfona;Frevo:sombrinha,Pernambuco;Axé:Bahia,trio;Sertanejo:dupla,chapéu;Funk:Rio,batidão;Rap:rima,protesto;Rock:guitarra,pesado;Reggae:Jamaica,Marley;
+      Pop:popular,Madonna;Eletrônica:DJ,festa;Tango:Argentina,rosa;Valsa:debutante,Viena;Marchinha:carnaval,antiga;Carnaval:fevereiro,fantasia;Caetano:baiano,leãozinho;Tim:Maia,síndico;
+      Raul:Seixas,maluco;Anitta:Envolver,carioca;Ludmilla:funk,carioca;Ivete:Sangalo,poeira;Safadão:Wesley,cabelão;Alok:DJ,brasileiro;Marília:sofrência,goiana;Madonna:rainha,Vogue;
+      Beyoncé:abelha,diva;Shakira:quadril,Colômbia;Beatles:Liverpool,quatro;Elvis:Presley,topete;Mozart:Áustria,prodígio;Beethoven:surdo,cachorro;Louvor:adoração,igreja;Adoração:louvor,joelhos;
+      Gospel:evangélico,estilo;Coral:vozes,mar;Hino:pátria,igreja;Cassiane:gospel,graus;Fernandinho:gospel,pop;Aleluia:Handel,glória;Aline:Barros,gospel`,
+    medio: `
+      Baixo:grave,cordas;Viola:caipira,cordas;Cavaquinho:samba,pequeno;Saxofone:jazz,sopro;Trompete:sopro,metal;Tamborim:samba,pequeno;Surdo:samba,grave;Cuíca:samba,gemido;
+      Zabumba:forró,grave;Atabaque:couro,terreiro;Baqueta:bateria,bastão;Palheta:guitarra,dedo;Melodia:canção,assobiar;Harmonia:acordes,equilíbrio;Verso:poema,linha;Tom:cor,Jobim;
+      Agudo:fino,som;Grave:grosso,som;Afinação:ajuste,instrumento;Guitarrista:solo,banda;Pianista:teclas,clássico;Sanfoneiro:forró,nordeste;Violeiro:caipira,moda;Compositor:criar,canção;
+      Vocalista:frente,banda;Amplificador:guitarra,potência;Vinil:disco,agulha;Playlist:lista,Spotify;Turnê:cidades,shows;Camarim:artista,espelho;Bis:repetir,chocolate;Choro:Pixinguinha,lágrimas;
+      Baião:Gonzaga,nordeste;Xote:forró,lento;Ciranda:roda,Itamaracá;Lambada:Kaoma,sensual;Arrocha:sofrência,Bahia;Brega:Rossi,cafona;Piseiro:paredão,teclado;Punk:moicano,rebelde;
+      Metal:pesado,cabeludos;Jazz:Orleans,improviso;Blues:triste,guitarra;Country:cowboy,Nashville;Salsa:Cuba,dança;Bolero:romântico,Ravel;Ópera:lírico,teatro;Discoteca:globo,setenta;
+      Pixinguinha:Carinhoso,choro;Gil:baiano,ministro;Djavan:Alagoas,Oceano;Gal:baiana,Costa;Bethânia:baiana,irmã;Elis:Regina,gaúcha;Cazuza:Barão,exagerado;Alcione:marrom,Maranhão;
+      Titãs:Epitáfio,banda;Skank:mineiros,banda;Iza:Dona,carioca;Rihanna:Barbados,umbrella;Adele:Hello,britânica;Queen:Freddie,rainha;Playback:gravado,fingir;Damares:gospel,sabor;
+      Raridade:gospel,Anderson`,
+    dificil: `
+      Órgão:igreja,tubos;Violoncelo:arco,sentado;Bandolim:choro,cordas;Banjo:country,redondo;Ukulele:Havaí,pequeno;Clarinete:sopro,orquestra;Trombone:sopro,vara;Tuba:sopro,enorme;
+      Oboé:sopro,palheta;Agogô:metal,duplo;Bongô:tambores,Cuba;Xilofone:teclas,baquetas;Castanhola:Espanha,dedos;Batuta:maestro,varinha;Diapasão:afinar,lá;Metrônomo:tempo,marcação;
+      Partitura:notas,papel;Clave:sol,símbolo;Bemol:semitom,abaixo;Sustenido:semitom,hashtag;Acorde:notas,violão;Escala:notas,degraus;Compasso:tempo,círculo;Estrofe:versos,parte;
+      Improviso:hora,jazz;Quarteto:quatro,grupo;Regente:coral,comanda;Intérprete:voz,tradutor;Tenor:Pavarotti,voz;Soprano:aguda,ópera;Barítono:voz,média;Falsete:agudo,voz;
+      Vitrola:disco,antiga;Gravadora:contrato,discos;Xaxado:Lampião,dança;Maracatu:Pernambuco,tambores;Carimbó:Pará,saia;Trap:batida,jovem;Soul:alma,americano;Rumba:Cuba,dança;
+      Fado:Portugal,saudade;Flamenco:Espanha,castanholas;Sinfonia:orquestra,Beethoven;Bossa:Ipanema,nova;Tropicália:Caetano,Gil;Repente:viola,improviso;Cartola:Mangueira,rosas;Gonzagão:sanfona,baião;
+      Dominguinhos:sanfona,Pernambuco;Belchior:Ceará,bigode;Fagner:Ceará,borbulhas;Alceu:Valença,anunciação;Jobim:Tom,Ipanema;Vinicius:poetinha,Moraes;Toquinho:aquarela,violão;Sepultura:metal,cemitério;
+      Pabllo:cantora,Vittar;Nirvana:Cobain,grunge;Coldplay:Yellow,pulseiras;Bach:barroco,alemão;Chopin:polonês,piano;Vivaldi:estações,violino;Levita:tribo,músico;Hillsong:Austrália,igreja;
+      Eyshila:gospel,cantora;Lauriete:gospel,capixaba;Trazendo:arca,gospel;Kemuel:gospel,grupo;Morada:gospel,casa;Oceanos:Hillsong,águas;Bruna:Karla,gospel` },
+  lugares: { nome: "Lugares do mundo",
+    facil: `
+      Brasil:samba,futebol;Argentina:tango,Messi;Uruguai:Montevidéu,mate;Paraguai:Assunção,muamba;Chile:Santiago,comprido;Peru:Incas,Lima;Cuba:charuto,Havana;México:tequila,sombreiro;
+      Canadá:folha,frio;Portugal:bacalhau,Lisboa;Espanha:touro,paella;França:Eiffel,croissant;Itália:bota,pizza;Alemanha:cerveja,Berlim;Inglaterra:rei,Londres;Suíça:relógio,chocolate;
+      Rússia:vodca,Moscou;Grécia:Olimpíadas,mitologia;Egito:pirâmides,Nilo;Israel:Jerusalém,judeus;Índia:Ganges,vaca;China:muralha,dragão;Japão:sushi,samurai;Coreia:kimchi,Seul;
+      Austrália:canguru,Sydney;Barcelona:Gaudí,Messi;Paris:Eiffel,luz;Londres:rainha,Tâmisa;Roma:Coliseu,Papa;Veneza:gôndola,canais;Pisa:torre,torta;Jerusalém:muro,santa;
+      Dubai:luxo,xeique;Miami:praia,Flórida;Orlando:Disney,parques;Hollywood:cinema,letreiro;Havaí:colar,surfe;Alasca:frio,gelado;Bahia:acarajé,axé;Pernambuco:frevo,Recife;
+      Ceará:humoristas,jangada;Amazonas:Manaus,rio;Acre:dinossauros,Branco;Goiás:pequi,sertanejo;Brasília:capital,Niemeyer;Salvador:Pelourinho,acarajé;Recife:pontes,tubarão;Olinda:bonecos,ladeiras;
+      Fortaleza:Iracema,Ceará;Natal:dunas,dezembro;Belém:açaí,Círio;Manaus:indústrias,Amazonas;Curitiba:ônibus,frio;Petrolina:uvas,sertão;Juazeiro:Cícero,Ivete;Gramado:chocolate,Natal;
+      Santos:porto,praia;Aparecida:basílica,romaria;Copacabana:calçadão,réveillon;Ipanema:garota,praia;Rocinha:favela,Rio;Corcovado:Cristo,morro;Maracanã:futebol,Rio;Pantanal:onça,alagado;
+      Amazônia:floresta,pulmão;Caatinga:cacto,sertão;Sertão:seca,Lampião;Pelourinho:Olodum,Salvador;Noronha:golfinhos,ilha;Nilo:rio,Egito;Everest:montanha,altíssima;Saara:deserto,África;
+      Antártida:pinguins,gelo;Caribe:piratas,ilhas;Coliseu:gladiador,Roma;Disneylândia:Mickey,parque;Vaticano:papa,menor;Europa:continente,França;África:continente,savana;América:continente,Colombo;
+      Atlântico:oceano,Brasil;Pacífico:oceano,maior;Praia:areia,mar;Montanha:alta,escalar;Caverna:escura,morcego;Cachoeira:queda,rio;Floresta:árvores,mata;Lagoa:água,parada;
+      Pântano:lama,Shrek;Savana:leão,África;Vale:montanhas,entre;Duna:areia,vento;Mangue:caranguejo,lama`,
+    medio: `
+      Bolívia:altitude,lhama;Colômbia:Shakira,café;Venezuela:Caracas,petróleo;Jamaica:reggae,Bolt;Panamá:canal,chapéu;Escócia:saia,gaita;Irlanda:trevo,Patrício;Holanda:tulipas,moinhos;
+      Suécia:IKEA,Estocolmo;Noruega:bacalhau,fiordes;Dinamarca:Lego,vikings;Polônia:Varsóvia,papa;Ucrânia:Kiev,guerra;Turquia:Istambul,novelas;Marrocos:camelo,Casablanca;Angola:Luanda,capoeira;
+      Catar:Copa,Doha;Irã:Teerã,persa;Iraque:Bagdá,guerra;Afeganistão:Talibã,Cabul;Lisboa:bonde,Tejo;Porto:vinho,navios;Madri:Real,capital;Milão:moda,Itália;
+      Berlim:muro,Alemanha;Istambul:Turquia,mesquitas;Moscou:Kremlin,vermelha;Cairo:Egito,pirâmides;Pequim:China,capital;Tóquio:Japão,metrópole;Washington:capital,George;Texas:cowboy,petróleo;
+      Califórnia:surfe,Hollywood;Cancún:México,praia;Havana:Cuba,charuto;Lima:Peru,fruta;Bariloche:neve,Argentina;Sergipe:menor,Aracaju;Alagoas:Maceió,Djavan;Paraíba:masculina,Campina;
+      Piauí:Teresina,Capivara;Maranhão:lençóis,reggae;Pará:açaí,Belém;Paraná:Curitiba,araucária;Maceió:Pajuçara,Alagoas;Aracaju:Sergipe,caranguejo;Teresina:calor,Piauí;Goiânia:sertanejo,pequi;
+      Florianópolis:ilha,ostras;Caruaru:forró,barro;Ilhéus:cacau,Gabriela;Mossoró:Lampião,sal;Blumenau:Oktoberfest,alemães;Campinas:Guarani,interior;Guarujá:praia,paulista;Barretos:rodeio,peão;
+      Petrópolis:imperial,serra;Búzios:Bardot,praia;Niterói:ponte,museu;Bonito:flutuação,grutas;Cerrado:pequi,ipê;Jericoacoara:vento,duna;Himalaia:cordilheira,neve;Andes:cordilheira,condor;
+      Alpes:esqui,Suíça;Chernobyl:nuclear,desastre;Ásia:continente,maior;Mediterrâneo:mar,Grécia;Oásis:deserto,palmeira`,
+    dificil: `
+      Haiti:terremoto,Caribe;Bélgica:chocolate,Bruxelas;Áustria:Viena,Mozart;Finlândia:sauna,Noel;Islândia:gelo,vulcões;Croácia:xadrez,Modric;Moçambique:Maputo,português;Nigéria:populoso,africano;
+      Quênia:safári,corredores;Etiópia:café,africano;Arábia:petróleo,deserto;Síria:Damasco,guerra;Líbano:cedro,Beirute;Paquistão:vizinho,asiático;Vietnã:guerra,Hanói;Tailândia:Bangkok,elefantes;
+      Indonésia:Bali,ilhas;Filipinas:Manila,ilhas;Mongólia:Khan,estepes;Groenlândia:gelo,ilha;Florença:Itália,Renascimento;Nápoles:pizza,Maradona;Amsterdã:bicicletas,canais;Viena:valsa,Áustria;
+      Atenas:Partenon,Grécia;Xangai:China,metrópole;Hiroshima:bomba,Japão;Seul:Coreia,capital;Sydney:Austrália,ópera;Chicago:touros,vento;Toronto:Canadá,torre;Caracas:Venezuela,capital;
+      Cusco:Peru,Incas;Montevidéu:Uruguai,capital;Assunção:Paraguai,capital;Rondônia:Velho,Norte;Roraima:monte,Norte;Amapá:Macapá,Norte;Tocantins:Palmas,Jalapão;Macapá:Equador,Amapá;
+      Palmas:Tocantins,mãos;Cuiabá:calor,Pantanal;Itabuna:cacau,Bahia;Garanhuns:frio,Pernambuco;Gravatá:frio,Pernambuco;Sobral:Ceará,eclipse;Imperatriz:Maranhão,rainha;Marabá:Pará,castanha;
+      Parintins:boi,Garantido;Santarém:Pará,Alter;Canela:Gramado,cascata;Joinville:dança,Catarina;Londrina:café,Paraná;Ubatuba:praia,chuva;Paraty:colonial,cachaça;Leblon:novela,praia;
+      Tiradentes:mineira,histórica;Diamantina:Chica,chapada;Pampa:gaúcho,campo;Itaparica:ilha,Bahia;Ganges:rio,Índia;Tejo:rio,Lisboa;Tâmisa:rio,Londres;Vesúvio:vulcão,Pompeia;
+      Pompeia:Vesúvio,cinzas;Atacama:deserto,Chile;Sibéria:frio,Rússia;Patagônia:pinguins,sul;Ártico:urso,polo;Galápagos:tartarugas,Darwin;Bali:Indonésia,praia;Maldivas:bangalô,ilhas;
+      Louvre:pirâmide,museu;Kremlin:Moscou,governo;Partenon:Grécia,colunas;Broadway:musicais,teatro;Oceania:continente,Austrália;Baía:Guanabara,mar;Golfo:mar,Pérsico` },
+  profissoes: { nome: "Profissões",
+    facil: `
+      Médico:hospital,jaleco;Enfermeira:injeção,hospital;Dentista:broca,sorriso;Psicólogo:terapia,divã;Farmacêutico:remédio,balcão;Veterinário:animais,clínica;Biólogo:natureza,vida;Cientista:laboratório,descoberta;
+      Astronauta:espaço,Lua;Professor:escola,quadro;Diretor:escola,filme;Merendeira:escola,comida;Advogado:tribunal,defesa;Juiz:martelo,sentença;Delegado:polícia,chefe;Policial:viatura,algemas;
+      Detetive:lupa,mistério;Bombeiro:incêndio,mangueira;Soldado:quartel,guerra;General:exército,estrelas;Marinheiro:navio,mar;Espião:segredo,Bond;Segurança:boate,terno;Porteiro:prédio,interfone;
+      Engenheiro:obra,cálculo;Arquiteto:planta,projeto;Pedreiro:tijolo,cimento;Pintor:tinta,quadro;Eletricista:fios,choque;Encanador:cano,vazamento;Carpinteiro:madeira,telhado;Mecânico:oficina,graxa;
+      Borracheiro:pneu,calendário;Frentista:gasolina,posto;Motorista:volante,ônibus;Caminhoneiro:estrada,carga;Taxista:corrida,bandeira;Motoboy:entrega,trânsito;Cobrador:ônibus,troco;Piloto:avião,corrida;
+      Aeromoça:avião,uniforme;Agricultor:roça,enxada;Vaqueiro:gado,gibão;Peão:rodeio,xadrez;Jardineiro:flores,tesoura;Pescador:rede,mentira;Padeiro:madrugada,pão;Cozinheiro:panela,chapéu;
+      Garçom:bandeja,gorjeta;Açougueiro:carne,faca;Feirante:barraca,gritos;Sorveteiro:carrinho,gelado;Pipoqueiro:carrinho,milho;Vendedor:loja,comissão;Camelô:rua,barraca;Caixa:mercado,dinheiro;
+      Gerente:chefe,banco;Secretária:agenda,telefone;Carteiro:cartas,cachorro;Gari:vassoura,laranja;Lixeiro:caminhão,coleta;Faxineira:limpeza,balde;Diarista:limpeza,Marinete;Cozinheira:fogão,avental;
+      Babá:crianças,mamadeira;Costureira:agulha,máquina;Modelo:passarela,foto;Sapateiro:sola,conserto;Cabeleireiro:tesoura,salão;Barbeiro:navalha,trânsito;Manicure:unhas,esmalte;Tatuador:agulha,tinta;
+      Chaveiro:cópia,porta;Fotógrafo:câmera,casamento;Jornalista:notícia,entrevista;Repórter:rua,microfone;Escritor:livro,autor;Poeta:versos,rima;Programador:código,computador;Influenciador:seguidores,Instagram;
+      Youtuber:canal,vídeos;Ator:novela,personagem;Humorista:piada,riso;Palhaço:nariz,circo;Mágico:cartola,coelho;Malabarista:bolinhas,semáforo;Bailarina:sapatilha,ponta;Dançarino:ritmo,palco;
+      Músico:instrumento,notas;Goleiro:luvas,gol;Atleta:treino,medalha;Coveiro:cemitério,pá;Massagista:relaxar,costas`,
+    medio: `
+      Cirurgião:bisturi,operação;Pediatra:crianças,médico;Cardiologista:coração,médico;Psiquiatra:mente,médico;Parteira:nascimento,bebê;Fisioterapeuta:reabilitação,exercícios;Nutricionista:dieta,alimentação;Químico:laboratório,fórmulas;
+      Matemático:números,cálculo;Astrônomo:telescópio,estrelas;Historiador:passado,livros;Arqueólogo:escavação,Indiana;Bibliotecário:livros,silêncio;Investigador:pistas,crime;Vigilante:banco,noite;Zelador:prédio,manutenção;
+      Síndico:condomínio,reunião;Servente:obra,ajudante;Marceneiro:móveis,madeira;Ferreiro:bigorna,espeto;Soldador:máscara,faísca;Entregador:pacote,bicicleta;Maquinista:trem,trilhos;Agrônomo:lavoura,solo;
+      Tratorista:máquina,lavoura;Florista:buquê,rosas;Lenhador:machado,árvore;Garimpeiro:ouro,bateia;Domador:leão,circo;Adestrador:cães,treinar;Confeiteiro:bolo,decorar;Chef:restaurante,cozinha;
+      Pizzaiolo:massa,forno;Churrasqueiro:brasa,espeto;Doceira:brigadeiro,festa;Bancário:agência,dinheiro;Contador:impostos,histórias;Economista:mercado,finanças;Fiscal:multa,vigia;Corretor:imóveis,venda;
+      Recepcionista:entrada,balcão;Estagiário:aprendiz,café;Camareira:hotel,lençóis;Mordomo:mansão,culpado;Lavadeira:roupa,rio;Passadeira:ferro,roupa;Cuidador:idosos,atenção;Alfaiate:terno,medida;
+      Estilista:desfile,moda;Maquiador:pincel,batom;Artesão:manual,feira;Desenhista:lápis,papel;Radialista:rádio,voz;Locutor:rodeio,voz;Dublador:voz,filme;Designer:gráfico,criativo;
+      Hacker:invasão,computador;Trapezista:circo,altura;Equilibrista:corda,circo;Maestro:orquestra,batuta;Treinador:time,apito;Toureiro:capa,Espanha;Mergulhador:cilindro,mar;Vereador:cidade,câmara;
+      Vidente:futuro,bola;Tradutor:idiomas,texto;Engraxate:sapato,brilho;Flanelinha:carro,vaga;Operário:fábrica,trabalhador`,
+    dificil: `
+      Dermatologista:pele,médico;Oftalmologista:olhos,médico;Ortopedista:ossos,gesso;Neurologista:cérebro,médico;Ginecologista:mulher,médico;Anestesista:dormir,cirurgia;Obstetra:parto,bebê;Radiologista:chapa,exame;
+      Fonoaudiólogo:fala,voz;Socorrista:ambulância,emergência;Físico:leis,Einstein;Geógrafo:mapas,território;Geólogo:rochas,solo;Meteorologista:chuva,previsão;Pedagogo:ensino,crianças;Promotor:acusação,tribunal;
+      Escrivão:delegacia,registro;Tabelião:cartório,assinatura;Perito:laudo,crime;Carcereiro:prisão,chaves;Sargento:quartel,Garcia;Serralheiro:portão,ferro;Vidraceiro:janela,cortar;Gesseiro:teto,branco;
+      Azulejista:cerâmica,parede;Topógrafo:terreno,medição;Funileiro:lataria,carro;Comissário:bordo,avião;Boiadeiro:gado,berrante;Apicultor:abelhas,mel;Minerador:mina,capacete;Barman:drinques,balcão;
+      Barista:café,espuma;Quitandeiro:verduras,frutas;Baleiro:trem,doces;Balconista:loja,atendimento;Lojista:loja,dono;Repositor:prateleira,mercado;Auditor:contas,fiscalizar;Leiloeiro:martelo,lance;
+      Telefonista:ligações,alô;Governanta:mansão,casa;Bordadeira:linha,bastidor;Joalheiro:anel,brilhante;Ourives:ouro,joia;Relojoeiro:ponteiros,conserto;Oleiro:barro,vaso;Escultor:estátua,pedra;
+      Cinegrafista:filmar,câmera;Cineasta:filme,direção;Editor:livro,vídeo;Publicitário:propaganda,criativo;Ventríloquo:boneco,voz;Coreógrafo:passos,dança;Jóquei:cavalo,corrida;Diplomata:embaixada,Itamaraty;
+      Taxidermista:empalhar,animais;Benzedeira:arruda,reza;Despachante:Detran,documentos;Estivador:porto,carga;Sommelier:vinho,taça;Dedetizador:baratas,veneno;Ferramenteiro:molde,indústria;Torneiro:Lula,metal;
+      Metalúrgico:fábrica,sindicato` },
+  objetos: { nome: "Objetos",
+    facil: `
+      Geladeira:fria,cozinha;Fogão:panela,bocas;Forno:assar,quente;Liquidificador:suco,hélice;Torradeira:pão,saltar;Panela:fogão,tampa;Frigideira:ovo,rasa;Garfo:dentes,espetar;
+      Colher:sopa,concha;Faca:corte,lâmina;Prato:comida,redondo;Copo:beber,vidro;Xícara:café,pires;Caneca:chope,alça;Jarra:suco,alça;Garrafa:gargalo,vidro;
+      Bandeja:garçom,servir;Ralador:queijo,coco;Peneira:farinha,furinhos;Abridor:lata,garrafa;Canudo:suco,chupar;Palito:dente,sorvete;Guardanapo:boca,papel;Avental:cozinha,amarrar;
+      Marmita:almoço,trabalho;Lixeira:lixo,tampa;Vassoura:bruxa,varrer;Rodo:água,puxar;Balde:água,alça;Pá:cavar,lixo;Esponja:louça,Bob;Detergente:louça,espuma;
+      Sabão:roupa,espuma;Varal:roupa,sol;Cabide:armário,camisa;Tanque:lavar,guerra;Torneira:água,pingar;Chuveiro:banho,quente;Banheira:espuma,banho;Pia:louça,torneira;
+      Privada:descarga,banheiro;Espelho:reflexo,vaidade;Sabonete:banho,cheiroso;Xampu:cabelo,espuma;Desodorante:axila,cheiro;Perfume:cheiro,frasco;Toalha:banho,secar;Escova:dentes,cabelo;
+      Pente:cabelo,dentes;Secador:cabelo,vento;Esmalte:unha,cor;Batom:lábios,vermelho;Cama:dormir,quarto;Colchão:molas,dormir;Travesseiro:cabeça,dormir;Lençol:cama,fantasma;
+      Cobertor:frio,cama;Berço:bebê,grades;Rede:balançar,nordeste;Armário:roupas,portas;Gaveta:puxar,meias;Sofá:sala,televisão;Cadeira:sentar,pernas;Banco:praça,sentar;
+      Mesa:quatro,jantar;Tapete:chão,Aladdin;Cortina:janela,pano;Almofada:sofá,fofa;Quadro:parede,pintura;Vaso:flores,barro;Vela:apagão,aniversário;Lâmpada:luz,ideia;
+      Lanterna:escuro,pilha;Pilha:energia,controle;Tomada:parede,plugue;Ventilador:vento,hélices;Televisão:novela,tela;Celular:ligar,tela;Carregador:bateria,fio;Computador:teclado,digital;
+      Mouse:clique,rato;Impressora:papel,tinta;Calculadora:contas,números;Relógio:horas,ponteiros;Despertador:manhã,barulho;Balança:peso,justiça;Campainha:porta,visita;Porta:entrada,maçaneta;
+      Chave:abrir,porta;Cadeado:trancar,portão;Janela:vidro,vento;Escada:degraus,subir;Cofre:dinheiro,senha;Martelo:prego,bater;Prego:martelo,parede;Parafuso:rosca,girar;
+      Machado:lenha,cortar;Mangueira:jardim,água;Cola:grudar,escola;Corda:nó,pular;Tesoura:cortar,cabelo;Agulha:linha,furar;Botão:camisa,apertar;Zíper:calça,fechar;
+      Caneta:escrever,tinta;Lápis:grafite,escrever;Borracha:apagar,escola;Apontador:lápis,lâmina;Caderno:folhas,escola;Livro:páginas,ler;Régua:medir,trinta;Mochila:costas,escola;
+      Envelope:carta,fechar;Jornal:notícias,papel;Revista:capa,fotos;Óculos:enxergar,lentes;Carteira:dinheiro,bolso;Bolsa:mulher,alça;Mala:viagem,rodinhas;Anel:dedo,joia;
+      Colar:pescoço,joia;Brinco:orelha,par;Pulseira:braço,enfeite;Boné:cabeça,aba;Chapéu:cabeça,cowboy;Cinto:calça,fivela;Gravata:terno,pescoço;Luva:mão,frio;
+      Meia:pé,par;Sapato:pé,cadarço;Chinelo:dedo,Havaianas;Bota:cano,chuva;Peruca:cabelo,falso;Bengala:apoio,idoso;Pneu:borracha,furar;Volante:dirigir,girar;
+      Buzina:barulho,trânsito;Capacete:moto,cabeça;Dado:sorte,seis;Baralho:cartas,truco;Dominó:pedras,pontinhos;Pião:girar,corda;Pipa:vento,linha;Boneca:menina,brincar;
+      Bambolê:cintura,girar;Balão:festa,estourar;Apito:soprar,juiz;Chupeta:bebê,boca;Mamadeira:bebê,leite;Fralda:bebê,trocar;Barraca:acampar,lona;Boia:flutuar,braço;
+      Fósforo:caixinha,riscar;Gaiola:pássaro,grades;Aquário:peixe,vidro;Coleira:cachorro,pescoço`,
+    medio: `
+      Batedeira:bolo,massa;Cafeteira:pó,acordar;Coador:café,pano;Sanduicheira:misto,quente;Chaleira:água,apito;Bule:café,bico;Pires:xícara,apoio;Taça:vinho,brinde;
+      Tigela:sopa,funda;Funil:gargalo,cone;Pilão:socar,alho;Assadeira:forno,frango;Saleiro:mesa,tempero;Desinfetante:banheiro,cheiro;Aspirador:pó,barulho;Pregador:roupa,varal;
+      Cesto:roupa,basquete;Bacia:água,lavar;Descarga:vaso,água;Ralo:água,buraco;Condicionador:cabelo,macio;Chapinha:cabelo,alisar;Grampo:cabelo,prender;Barbeador:barba,lâmina;
+      Pinça:sobrancelha,tirar;Lixa:unha,áspera;Edredom:frio,fofo;Fronha:travesseiro,capa;Beliche:dois,escadinha;Cômoda:gavetas,quarto;Estante:livros,sala;Prateleira:parede,mercado;
+      Poltrona:confortável,vovô;Persiana:janela,lâminas;Abajur:cabeceira,luz;Interruptor:luz,parede;Tablet:tela,toque;Notebook:portátil,tela;Teclado:letras,digitar;Cronômetro:tempo,corrida;
+      Termômetro:febre,temperatura;Interfone:prédio,portaria;Maçaneta:porta,girar;Fechadura:chave,porta;Chaveiro:argola,penduricalho;Corrente:elos,bicicleta;Portão:garagem,entrada;Alicate:apertar,cortar;
+      Serrote:madeira,cortar;Furadeira:buraco,barulho;Enxada:roça,capinar;Regador:plantas,água;Pincel:tinta,artista;Agenda:compromissos,datas;Estojo:lápis,guardar;Lousa:giz,professor;
+      Grampeador:papéis,prender;Lupa:aumentar,detetive;Binóculo:longe,olhos;Aliança:casamento,dedo;Cachecol:pescoço,frio;Cadarço:amarrar,tênis;Sandália:pé,verão;Muleta:apoio,perna;
+      Seringa:injeção,agulha;Extintor:fogo,vermelho;Retrovisor:espelho,atrás;Isopor:gelo,branco;Pote:tampa,guardar;Isqueiro:fogo,acender;Âncora:navio,fundo;Flecha:arco,alvo`,
+    dificil: `
+      Caçarola:cozinhar,alça;Travessa:servir,rua;Concha:feijão,mar;Escumadeira:furos,fritura;Espátula:bolo,virar;Lancheira:escola,merenda;Esfregão:chão,molhado;Espanador:pó,penas;
+      Presilha:cabelo,prender;Navalha:barbeiro,afiada;Rímel:cílios,maquiagem;Mosquiteiro:véu,cama;Banqueta:balcão,alta;Castiçal:suporte,velas;Lustre:teto,cristal;Lampião:querosene,cangaço;
+      Extensão:fio,tomada;Aquecedor:frio,calor;Ampulheta:areia,tempo;Capacho:porta,pés;Cofrinho:porquinho,moedas;Trena:medir,metro;Foice:cortar,morte;Facão:mato,cortar;
+      Ancinho:folhas,jardim;Durex:fita,transparente;Barbante:amarrar,fio;Alfinete:furar,costura;Dedal:costura,dedo;Velcro:gruda,tênis;Transferidor:ângulos,escola;Compasso:círculo,ponta;
+      Giz:lousa,branco;Clipe:papel,prender;Carimbo:tinta,bater;Selo:carta,colar;Pasta:documentos,dente;Prancheta:técnico,apoiar;Sacola:compras,mercado;Broche:roupa,enfeite;
+      Tamanco:madeira,barulho;Leque:abanar,Espanha;Curativo:machucado,colar;Estetoscópio:coração,médico;Chocalho:bebê,barulho;Moringa:barro,água;Cinzeiro:cigarro,cinzas;Cachimbo:fumaça,Saci;
+      Berrante:boi,soprar;Sela:cavalo,montar;Ferradura:sorte,cavalo;Ratoeira:queijo,armadilha;Espantalho:corvos,palha;Remo:barco,braços;Arco:flecha,Robin;Escudo:proteção,guerreiro;
+      Algema:prisão,pulso` },
+  esportes: { nome: "Outros esportes",
+    facil: `
+      Vôlei:rede,saque;Basquete:cesta,Jordan;Tênis:raquete,Guga;Golfe:taco,buraco;Peteca:penas,palma;Queimada:bola,escola;Natação:piscina,touca;Mergulho:mar,cilindro;
+      Surfe:onda,Medina;Vela:vento,barco;Remo:barco,braços;Esqui:neve,montanha;Maratona:quilômetros,corrida;Salto:distância,sapato;Ginástica:Daiane,acrobacia;Trampolim:pular,piscina;
+      Judô:quimono,Japão;Caratê:Miyagi,quimono;Capoeira:berimbau,Bahia;Boxe:luvas,Tyson;Sumô:gordos,Japão;Esgrima:espada,máscara;Hipismo:cavalo,obstáculos;Rodeio:touro,Barretos;
+      Vaquejada:boi,nordeste;Skate:rodinhas,manobra;Patins:rodinhas,pés;Patinete:empurrar,rodinhas;Kart:pequeno,corrida;Automobilismo:carros,Senna;Escalada:montanha,corda;Trilha:mato,caminhada;
+      Paraquedismo:avião,queda;Caminhada:andar,passos;Corrida:tênis,velocidade;Musculação:pesos,academia;Zumba:dança,academia;Alongamento:esticar,antes;Abdominal:barriga,exercício;Flexão:braços,chão;
+      Esteira:correr,academia;Barra:pendurar,academia;Ringue:cordas,luta;Nocaute:apagar,luta;Golpe:luta,acertar;Quimono:faixa,Japão;Faixa:preta,cintura;Cinturão:campeão,luta;
+      Xadrez:tabuleiro,rainha;Damas:tabuleiro,peças;Dominó:pedras,praça;Sinuca:taco,caçapa;Boliche:pinos,bola;Truco:cartas,seis;Buraco:cartas,rua;Videogame:console,controle;
+      Amarelinha:pular,céu;Saque:vôlei,banco;Bloqueio:rede,mãos;Cesta:basquete,Páscoa;Drible:quicar,passar;Raquete:tênis,cordas;Taco:golfe,assoalho;Quadra:ginásio,linhas;
+      Ginásio:coberto,quadra;Piscina:água,cloro;Pista:corrida,dança;Pódio:três,medalha;Medalha:ouro,pescoço;Troféu:campeão,taça;Recorde:superar,marca;Olimpíadas:anéis,quatro;
+      Tocha:olímpica,fogo;Cronômetro:tempo,parar;Largada:início,corrida;Chegada:linha,final;Capacete:proteção,cabeça;Touca:natação,cabeça;Maiô:natação,mulher;Sunga:praia,homem;
+      Prancha:surfe,parafina;Paraquedas:salto,abrir;Academia:treino,espelho;Treinador:instrui,apito;Atleta:esporte,treino;Nadador:Cielo,piscina;Corredor:pista,casa;Lutador:ringue,golpes;
+      Surfista:onda,prancha;Jogador:time,contrato;Campeão:primeiro,troféu;Senna:capacete,Fórmula;Guga:saibro,catarinense;Bolt:raio,Jamaica;Pelé:rei,futebol;Tyson:orelha,boxe;
+      Rayssa:fadinha,skate`,
+    medio: `
+      Handebol:mãos,gol;Beisebol:taco,luva;Futevôlei:praia,pés;Frescobol:praia,raquete;Canoagem:rio,remo;Rafting:bote,corredeira;Patinação:gelo,rodinhas;Atletismo:corrida,pista;
+      Revezamento:bastão,equipe;Barreiras:pular,corrida;Arremesso:lançar,cesta;Dardo:alvo,lançar;Martelo:lançar,girar;MMA:octógono,Anderson;Tourada:Espanha,capa;Ciclismo:pedal,capacete;
+      Motocross:saltos,lama;Rali:Dakar,carro;Alpinismo:montanha,neve;Rapel:corda,descer;Tirolesa:cabo,deslizar;Parapente:voar,montanha;Crossfit:intenso,box;Pilates:postura,bola;
+      Agachamento:pernas,descer;Supino:peito,barra;Polichinelo:pular,braços;Halter:peso,braço;Tatame:judô,chão;Round:luta,assalto;Bilhar:taco,mesa;Pebolim:bonecos,mesa;
+      Pôquer:cartas,blefe;Cortada:vôlei,forte;Manchete:vôlei,jornal;Enterrada:cesta,aro;Doping:proibido,exame;Bandeirada:quadriculada,vitória;Ultrapassagem:passar,frente;Joelheira:proteção,perna;
+      Cotoveleira:proteção,braço;Ginasta:flexível,Rebeca;Skatista:Rayssa,manobra;Tenista:Guga,quadra;Piquet:Fórmula,tricampeão;Barrichello:Ferrari,segundo;Massa:Ferrari,Felipe;Hamilton:Mercedes,inglês;
+      Schumacher:Ferrari,alemão;Phelps:piscina,medalhas;Jordan:Bulls,tênis;Kobe:Lakers,basquete;Oscar:cestinha,basquete;Popó:baiano,boxe;Medina:surfista,Maresias;Rebeca:ginasta,ouro;
+      Daiane:ginasta,brasileirinho`,
+    dificil: `
+      Badminton:peteca,raquete;Squash:parede,raquete;Rúgbi:oval,tackle;Críquete:taco,Índia;Hóquei:taco,gelo;Bodyboard:prancha,deitado;Windsurf:prancha,vela;Kitesurf:pipa,prancha;
+      Caiaque:remo,rio;Snowboard:prancha,neve;Trenó:neve,cachorros;Curling:vassoura,gelo;Triatlo:três,Ironman;Decatlo:dez,provas;Pentatlo:cinco,provas;Bastão:revezamento,passar;
+      Argolas:Zanetti,pendurado;Taekwondo:chutes,Coreia;Kickboxing:chutes,luvas;Turfe:cavalos,apostas;Polo:cavalo,camisa;Parkour:pular,cidade;Balonismo:cesto,voar;Slackline:fita,equilíbrio;
+      Halterofilismo:peso,levantar;Spinning:bicicleta,academia;Hidroginástica:piscina,idosos;Octógono:luta,oito;Ippon:judô,perfeito;Gamão:tabuleiro,dados;Bocha:bola,italianos;Levantador:vôlei,Bruninho;
+      Oposto:vôlei,contrário;Garrafão:basquete,água;Pivô:basquete,alto;Armador:basquete,criador;Backhand:tênis,golpe;Raia:piscina,peixe;Paralimpíadas:deficientes,superação;Delegação:atletas,país;
+      Boxes:pneus,parada;Snorkel:respirar,mergulho;Verstappen:holandês,tetracampeão;Federer:suíço,tênis;Nadal:saibro,espanhol;Djokovic:sérvio,tênis;Sharapova:russa,tênis;Cielo:nadador,cinquenta;
+      LeBron:Lakers,rei;Hortência:rainha,basquete;Paula:Magic,basquete;Bernardinho:nervoso,vôlei;Giba:vôlei,ponteiro;Ali:borboleta,boxe;Minotauro:MMA,baiano;Italo:surfista,potiguar;
+      Biles:ginasta,americana;Zanetti:argolas,ouro;Scheidt:vela,Robert;Rafaela:judô,ouro` },
 };
+const NIVEIS = { facil: 'Fácil', medio: 'Médio', dificil: 'Difícil' };
 for (const t of Object.values(TEMAS)) {
-  t.dicas = Object.fromEntries(t.lista.split(';').map(i => i.trim().split(':')).map(([p, d]) => [p, d.split(',')]));
+  t.dicas = {}; t.nivel = {};
+  for (const n in NIVEIS) for (const item of t[n].split(';')) {
+    const [p, d] = item.trim().split(':');
+    t.dicas[p] = d.split(','); t.nivel[p] = n;
+  }
   t.palavras = Object.keys(t.dicas);
 }

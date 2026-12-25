@@ -1,5 +1,5 @@
 // Guarda o jogo no aparelho para funcionar sem internet.
-const CACHE = 'palavra-secreta-v5';
+const CACHE = 'palavra-secreta-v6';
 const ARQUIVOS = ['./', 'index.html', 'palavras.js', 'jogo.js', 'manifest.webmanifest', 'icone-192.png', 'icone-512.png', 'icone-apple.png'];
 
 self.addEventListener('install', e => {

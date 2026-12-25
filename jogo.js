@@ -19,7 +19,7 @@ const gravar = (k, v) => { try { localStorage.setItem('ps-' + k, JSON.stringify(
 let cfg = ler('cfg', {});
 // Versão antiga guardava equipes: aproveita os nomes que já foram digitados
 if (cfg.equipes) cfg.jogadores = cfg.equipes.flatMap(e => e.jogadores).filter(n => n.trim()).slice(0, MAX_JOGADORES);
-cfg = { jogadores: cfg.jogadores || [], rodadas: cfg.rodadas || 2, temas: (cfg.temas || []).filter(t => TEMAS[t]) };
+cfg = { jogadores: cfg.jogadores || [], rodadas: cfg.rodadas || 2, temas: (cfg.temas || []).filter(t => TEMAS[t]), nivel: NIVEIS[cfg.nivel] ? cfg.nivel : 'todos' };
 while (cfg.jogadores.length < 2) cfg.jogadores.push('');
 let g = ler('partida', null);         // partida em andamento
 if (g && g.equipes) g = null;
@@ -30,8 +30,10 @@ let convite = null;                   // convite de instalação do navegador
 // ---------- Regras ----------
 const embaralhar = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-function sortear(temas) {
-  const todas = [...new Map(temas.flatMap(t => TEMAS[t].palavras.map(p => [p, t])))];
+const palavrasDe = (t, nivel) => NIVEIS[nivel] ? TEMAS[t].palavras.filter(p => TEMAS[t].nivel[p] === nivel) : TEMAS[t].palavras;
+
+function sortear({ temas, nivel }) {
+  const todas = [...new Map(temas.flatMap(t => palavrasDe(t, nivel).map(p => [p, t])))];
   const qtd = PALAVRAS + PULOS;
   const novas = embaralhar(todas.filter(([p]) => !vistas.has(p)));
   if (novas.length >= qtd) return novas.slice(0, qtd);
@@ -53,7 +55,7 @@ function valeDobro(n) {
   return primeira ? !!primeira.dobro : g.rodadas > 1 && r + 1 === g.rodadas;
 }
 const vale = v => v.dobro ? 2 : 1;
-const criarVez = () => ({ ...par(g.vezes.length), dobro: valeDobro(g.vezes.length), palavras: sortear(g.temas), log: [], ajudas: {}, resta: TEMPO, fim: false });
+const criarVez = () => ({ ...par(g.vezes.length), dobro: valeDobro(g.vezes.length), palavras: sortear(g), log: [], ajudas: {}, resta: TEMPO, fim: false });
 const qtdRodadas = () => cfg.rodadas === 'todos' ? cfg.jogadores.length - 1 : cfg.rodadas;
 const vez = () => g.vezes[g.vezes.length - 1];
 const conta = (v, r) => v.log.filter(x => x === r).length;
@@ -76,7 +78,7 @@ function placar() {
 // Partida salva numa versão anterior: mantém os pontos e troca as palavras que faltam
 if (g) for (const v of g.vezes) if (!v.ajudas) {
   v.ajudas = {}; v.resta = TEMPO;
-  if (!v.fim) v.palavras = [...v.palavras.slice(0, v.log.length), ...sortear(g.temas)];
+  if (!v.fim) v.palavras = [...v.palavras.slice(0, v.log.length), ...sortear(g)];
 }
 
 // ---------- Telas ----------
@@ -136,9 +138,11 @@ const telas = {
     const todos = Object.keys(TEMAS), sel = cfg.temas;
     return ['', `<div class="miolo">
     <div class="topo"><h1 tabindex="-1">Qual é o tema?</h1><button class="lin" data-a="jogadores">Voltar</button></div>
+    <fieldset><legend class="rot" id="rn">Dificuldade</legend>
+      <div class="opcoes niveis" role="group" aria-labelledby="rn">${Object.entries({ ...NIVEIS, todos: 'Misturado' }).map(([n, nome]) => `<button id="n-${n}" data-a="nivel" data-n="${n}" aria-pressed="${cfg.nivel === n}">${nome}</button>`).join('')}</div></fieldset>
     <p>Escolha um tema ou misture vários.</p>
     <div class="temas"><button class="todos" id="t-todos" data-a="todos" aria-pressed="${sel.length === todos.length}">Todos misturados</button>
-    ${todos.map(t => `<button id="t-${t}" data-a="tema" data-t="${t}" aria-pressed="${sel.includes(t)}">${TEMAS[t].nome}<small>${TEMAS[t].palavras.length} palavras</small></button>`).join('')}</div>
+    ${todos.map(t => `<button id="t-${t}" data-a="tema" data-t="${t}" aria-pressed="${sel.includes(t)}">${TEMAS[t].nome}<small>${palavrasDe(t, cfg.nivel).length} palavras</small></button>`).join('')}</div>
     </div><div class="pe"><div><button class="pri" data-a="comecar" ${sel.length ? '' : 'disabled'}>${sel.length ? 'Começar partida' : 'Escolha pelo menos um tema'}</button></div></div>`];
   },
 
@@ -161,7 +165,7 @@ const telas = {
     return ['jogo', `<div class="cima">
       <div class="topo"><p>${esc(g.jogadores[v.dica])} dá a dica para ${esc(g.jogadores[v.adivinha])}</p><b class="num tempo${v.resta <= 10 ? ' fim' : ''}" id="tempo" role="timer">${Math.ceil(v.resta)}</b><button class="lin" data-a="inicio">Sair</button></div>
       <div class="pinos" role="img" aria-label="Palavra ${f + 1} de ${PALAVRAS}, ${plural(conta(v, 'hit'), 'acerto', 'acertos')}">${Array.from({ length: PALAVRAS }, (_, i) => `<i class="${marcas[i] || (i === f ? 'atual' : '')}">${marcas[i] === 'hit' ? '✓' : marcas[i] === 'miss' ? '✕' : i + 1}</i>`).join('')}</div></div>
-    <div class="mesa"><div class="carta${cartaNova ? ' nova' : ''}" style="--n:${maior}"><p>${TEMAS[t].nome}${v.dobro ? ' <span class="selo">Vale o dobro</span>' : ''}</p><h1 class="num" tabindex="-1">${esc(p)}</h1>
+    <div class="mesa"><div class="carta${cartaNova ? ' nova' : ''}" style="--n:${maior}"><p>${TEMAS[t].nome}, ${NIVEIS[TEMAS[t].nivel[p]].toLowerCase()}${v.dobro ? ' <span class="selo">Vale o dobro</span>' : ''}</p><h1 class="num" tabindex="-1">${esc(p)}</h1>
       <div class="ajudas">${[0, 1].map(i => abertas.includes(i) ? `<b class="aberta">${esc(TEMAS[t].dicas[p][i])}</b>` : `<button id="b-aj${i}" data-a="ajuda" data-i="${i}">Dica ${i + 1}<small>−${fmt(CUSTO_AJUDA)} cada um</small></button>`).join('')}</div></div></div>
     <div class="envelope"><div>
       <button class="errou" id="b-miss" data-a="marcar" data-r="miss">Errou</button>
@@ -277,6 +281,7 @@ const acoes = {
   continuar: () => mostrar(g.fim ? 'final' : vez().fim ? 'resumo' : 'vez'),
   regras: () => abrir(`<h2 id="dlg-t">Como jogar</h2><ul>
     <li>É cada um por si. Na sua vez, um jogador vê a palavra e dá a dica, e o outro tenta adivinhar.</li>
+    <li>Antes de começar, escolha o tema e a dificuldade: fácil, médio, difícil ou tudo misturado.</li>
     <li>As duplas se revezam: a cada rodada você joga com uma pessoa diferente.</li>
     <li>Quem dá a dica só pode falar uma palavra por vez.</li>
     <li>Cada dupla tem ${TEMPO} segundos. Quando o tempo acaba, a vez termina.</li>
@@ -298,10 +303,11 @@ const acoes = {
     mostrar();
   },
   rodadas: d => { cfg.rodadas = d.n === 'todos' ? 'todos' : +d.n; mostrar(); },
+  nivel: d => { cfg.nivel = d.n; mostrar(); },
   tema: d => { cfg.temas = cfg.temas.includes(d.t) ? cfg.temas.filter(t => t !== d.t) : [...cfg.temas, d.t]; mostrar(); },
   todos: () => { const t = Object.keys(TEMAS); cfg.temas = cfg.temas.length === t.length ? [] : t; mostrar(); },
   comecar: () => {
-    g = { jogadores: cfg.jogadores.map((j, i) => j.trim() || `Jogador ${i + 1}`), rodadas: qtdRodadas(), temas: [...cfg.temas], vezes: [], fim: false };
+    g = { jogadores: cfg.jogadores.map((j, i) => j.trim() || `Jogador ${i + 1}`), rodadas: qtdRodadas(), temas: [...cfg.temas], nivel: cfg.nivel, vezes: [], fim: false };
     g.vezes.push(criarVez()); mostrar('vez');
   },
   mostrar: () => {
